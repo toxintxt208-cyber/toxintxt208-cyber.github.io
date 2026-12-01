@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#070b12">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b12'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='24' font-weight='700' fill='%233ce0c6' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../css/demos.css?v=8">
+  <link rel="stylesheet" href="../css/demos.css?v=9">
 </head>
 
 <body class="theme-dash" data-title-es="Pulse — panel de datos de ejemplo | Portafolio" data-title-en="Pulse — sample data dashboard | Portfolio">
@@ -68,7 +68,7 @@
           <h1 data-es="Resumen general" data-en="Overview">Resumen general</h1>
           <p data-es="Datos de ejemplo" data-en="Sample data">Datos de ejemplo</p>
         </div>
-        <div class="dash-range" role="group" aria-label="Rango de fechas" data-es-aria="Rango de fechas" data-en-aria="Date range" data-range-group>
+        <div class="dash-range" role="group" aria-label="Rango de fechas" data-es-aria="Rango de fechas" data-en-aria="Date range" data-range-group hidden>
           <button type="button" data-range="7d" aria-pressed="false">7D</button>
           <button type="button" data-range="30d" aria-pressed="true">30D</button>
           <button type="button" data-range="90d" aria-pressed="false">90D</button>
@@ -123,28 +123,64 @@
             <span class="panel-tag">USD</span>
           </div>
           <div class="chart-line">
-            <svg viewBox="0 0 640 230" role="img" aria-label="Gráfico de ingresos con tendencia ascendente" data-es-aria="Gráfico de ingresos con tendencia ascendente" data-en-aria="Revenue chart with an upward trend">
-              <defs>
-                <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#3ce0c6" stop-opacity="0.28"/>
-                  <stop offset="100%" stop-color="#3ce0c6" stop-opacity="0"/>
-                </linearGradient>
-              </defs>
-              <g stroke="rgba(140,180,220,0.12)" stroke-width="1">
-                <line x1="0" y1="45" x2="640" y2="45"/>
-                <line x1="0" y1="100" x2="640" y2="100"/>
-                <line x1="0" y1="155" x2="640" y2="155"/>
-                <line x1="0" y1="210" x2="640" y2="210"/>
-              </g>
-              <path data-revenue-area d="M0 178 C 52 162, 78 120, 122 128 S 196 168, 238 136 S 306 74, 352 92 S 424 128, 464 86 S 556 44, 640 62 L640 210 L0 210 Z" fill="url(#areaFill)"/>
-              <path data-revenue-line d="M0 178 C 52 162, 78 120, 122 128 S 196 168, 238 136 S 306 74, 352 92 S 424 128, 464 86 S 556 44, 640 62" fill="none" stroke="#3ce0c6" stroke-width="2.4" stroke-linecap="round"/>
-              <path data-revenue-previous d="M0 196 C 62 190, 92 172, 136 178 S 214 194, 258 176 S 330 150, 376 158 S 452 172, 492 150 S 580 128, 640 136" fill="none" stroke="#5b7cff" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 5" opacity="0.75"/>
-
-            </svg>
+            <div class="revenue-plot">
+              <div class="revenue-scale" aria-hidden="true">
+                <span data-revenue-tick>9.000</span>
+                <span data-revenue-tick>6.000</span>
+                <span data-revenue-tick>3.000</span>
+                <span data-revenue-tick>0</span>
+              </div>
+              <svg viewBox="0 0 640 210" role="img" aria-label="Ingresos en USD del periodo seleccionado y del anterior" data-es-aria="Ingresos en USD del periodo seleccionado y del anterior" data-en-aria="Revenue in USD for the selected and previous periods">
+                <defs>
+                  <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#3ce0c6" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="#3ce0c6" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <g stroke="rgba(140,180,220,0.12)" stroke-width="1">
+                  <line x1="0" y1="0" x2="640" y2="0"/>
+                  <line x1="0" y1="70" x2="640" y2="70"/>
+                  <line x1="0" y1="140" x2="640" y2="140"/>
+                  <line x1="0" y1="210" x2="640" y2="210"/>
+                </g>
+                <path data-revenue-area d="M0 125 L58 93 L116 107 L175 69 L233 81 L291 52 L349 91 L407 44 L465 60 L524 32 L582 50 L640 16 L640 210 L0 210 Z" fill="url(#areaFill)"/>
+                <path data-revenue-line d="M0 125 L58 93 L116 107 L175 69 L233 81 L291 52 L349 91 L407 44 L465 60 L524 32 L582 50 L640 16" fill="none" stroke="#3ce0c6" stroke-width="2.4" stroke-linecap="round"/>
+                <path data-revenue-previous d="M0 140 L58 122 L116 111 L175 91 L233 107 L291 76 L349 89 L407 76 L465 65 L524 49 L582 56 L640 27" fill="none" stroke="#5b7cff" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 5" opacity="0.75"/>
+              </svg>
+            </div>
             <div class="chart-legend">
               <span><i aria-hidden="true"></i><span data-es="Este periodo" data-en="This period">Este periodo</span></span>
               <span><i class="is-alt" aria-hidden="true"></i><span data-es="Periodo anterior" data-en="Previous period">Periodo anterior</span></span>
             </div>
+            <details class="revenue-details">
+              <summary data-es="Ver importes por intervalo" data-en="View amounts by interval">Ver importes por intervalo</summary>
+              <div class="table-wrap">
+                <table class="dash-table">
+                  <caption data-es="Ingresos en USD" data-en="Revenue in USD">Ingresos en USD</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" data-es="Intervalo" data-en="Interval">Intervalo</th>
+                      <th scope="col" data-es="Este periodo" data-en="This period">Este periodo</th>
+                      <th scope="col" data-es="Periodo anterior" data-en="Previous period">Periodo anterior</th>
+                    </tr>
+                  </thead>
+                  <tbody data-revenue-values>
+                    <tr><th scope="row">1</th><td><data value="3639">$3.639</data></td><td><data value="3019">$3.019</data></td></tr>
+                    <tr><th scope="row">2</th><td><data value="5025">$5.025</data></td><td><data value="3774">$3.774</data></td></tr>
+                    <tr><th scope="row">3</th><td><data value="4418">$4.418</data></td><td><data value="4246">$4.246</data></td></tr>
+                    <tr><th scope="row">4</th><td><data value="6064">$6.064</data></td><td><data value="5095">$5.095</data></td></tr>
+                    <tr><th scope="row">5</th><td><data value="5545">$5.545</data></td><td><data value="4435">$4.435</data></td></tr>
+                    <tr><th scope="row">6</th><td><data value="6758">$6.758</data></td><td><data value="5756">$5.756</data></td></tr>
+                    <tr><th scope="row">7</th><td><data value="5111">$5.111</data></td><td><data value="5190">$5.190</data></td></tr>
+                    <tr><th scope="row">8</th><td><data value="7104">$7.104</data></td><td><data value="5756">$5.756</data></td></tr>
+                    <tr><th scope="row">9</th><td><data value="6411">$6.411</data></td><td><data value="6227">$6.227</data></td></tr>
+                    <tr><th scope="row">10</th><td><data value="7624">$7.624</data></td><td><data value="6888">$6.888</data></td></tr>
+                    <tr><th scope="row">11</th><td><data value="6844">$6.844</data></td><td><data value="6605">$6.605</data></td></tr>
+                    <tr><th scope="row">12</th><td><data value="8317">$8.317</data></td><td><data value="7831">$7.831</data></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
           </div>
         </section>
 
@@ -152,18 +188,18 @@
           <div class="panel-head">
             <div>
               <h2 id="traffic-title" data-es="Origen del tráfico" data-en="Traffic source">Origen del tráfico</h2>
-              <p data-es="Distribución de ejemplo" data-en="Sample distribution">Distribución de ejemplo</p>
+              <p data-es="Visitas del periodo seleccionado" data-en="Visits in the selected period">Visitas del periodo seleccionado</p>
             </div>
           </div>
           <div class="donut-wrap">
-            <div class="donut" role="img" aria-label="62% tráfico directo, 22% búsqueda, 16% redes" data-es-aria="62% tráfico directo, 22% búsqueda, 16% redes" data-en-aria="62% direct traffic, 22% search, 16% social">
-              <b>62%</b>
+            <div class="donut" aria-hidden="true" data-traffic-donut>
+              <b data-traffic-leading>62%</b>
               <small data-es="Directo" data-en="Direct">Directo</small>
             </div>
             <div class="donut-legend">
-              <span><i aria-hidden="true"></i><span data-es="Directo · 62%" data-en="Direct · 62%">Directo · 62%</span></span>
-              <span><i class="c2" aria-hidden="true"></i><span data-es="Búsqueda · 22%" data-en="Search · 22%">Búsqueda · 22%</span></span>
-              <span><i class="c3" aria-hidden="true"></i><span data-es="Redes · 16%" data-en="Social · 16%">Redes · 16%</span></span>
+              <span><i aria-hidden="true"></i><span data-es="Directo" data-en="Direct">Directo</span> <b data-traffic-share>62%</b></span>
+              <span><i class="c2" aria-hidden="true"></i><span data-es="Búsqueda" data-en="Search">Búsqueda</span> <b data-traffic-share>22%</b></span>
+              <span><i class="c3" aria-hidden="true"></i><span data-es="Redes" data-en="Social">Redes</span> <b data-traffic-share>16%</b></span>
             </div>
           </div>
         </section>
@@ -172,32 +208,39 @@
           <div class="panel-head">
             <div>
               <h2 id="channel-title" data-es="Ventas por canal" data-en="Sales by channel">Ventas por canal</h2>
-              <p data-es="12 intervalos del periodo seleccionado" data-en="12 intervals in the selected period">12 intervalos del periodo seleccionado</p>
+              <p data-es="Ingresos por origen de la venta" data-en="Revenue by sales source">Ingresos por origen de la venta</p>
             </div>
-            <span class="panel-tag" data-es="ÍNDICE" data-en="INDEX">ÍNDICE</span>
+            <span class="panel-tag">USD</span>
           </div>
-          <div class="bars" data-bars aria-hidden="true">
-            <span style="--h: 42%"></span>
-            <span style="--h: 58%"></span>
-            <span style="--h: 51%"></span>
-            <span style="--h: 70%"></span>
-            <span style="--h: 64%"></span>
-            <span style="--h: 78%"></span>
-            <span style="--h: 59%"></span>
-            <span style="--h: 82%"></span>
-            <span style="--h: 74%"></span>
-            <span style="--h: 88%"></span>
-            <span style="--h: 79%"></span>
-            <span style="--h: 96%"></span>
-          </div>
-          <div class="bars-axis" aria-hidden="true"><span>01</span><span>04</span><span>08</span><span>12</span></div>
+          <ul class="sales-channels" role="list">
+            <li data-sales-channel>
+              <div class="sales-bar" aria-hidden="true"><span style="--h: 100%"></span></div>
+              <span data-es="Directo" data-en="Direct">Directo</span>
+              <data value="34973">$34.973</data>
+            </li>
+            <li data-sales-channel>
+              <div class="sales-bar" aria-hidden="true"><span style="--h: 56.25%"></span></div>
+              <span data-es="Búsqueda" data-en="Search">Búsqueda</span>
+              <data value="19672">$19.672</data>
+            </li>
+            <li data-sales-channel>
+              <div class="sales-bar" aria-hidden="true"><span style="--h: 35.42%"></span></div>
+              <span data-es="Redes" data-en="Social">Redes</span>
+              <data value="12386">$12.386</data>
+            </li>
+            <li data-sales-channel>
+              <div class="sales-bar" aria-hidden="true"><span style="--h: 16.67%"></span></div>
+              <span data-es="Referidos" data-en="Referrals">Referidos</span>
+              <data value="5829">$5.829</data>
+            </li>
+          </ul>
         </section>
 
         <section class="panel" id="pedidos" aria-labelledby="orders-title">
           <div class="panel-head">
             <div>
               <h2 id="orders-title" data-es="Últimos pedidos" data-en="Recent orders">Últimos pedidos</h2>
-              <p data-es="Actividad reciente" data-en="Recent activity">Actividad reciente</p>
+              <p data-es="Muestra de pedidos del periodo seleccionado" data-en="Sample orders from the selected period">Muestra de pedidos del periodo seleccionado</p>
             </div>
           </div>
           <div class="table-wrap" tabindex="0" role="region" aria-labelledby="orders-title">
@@ -211,29 +254,35 @@
                 </tr>
               </thead>
               <tbody>
-                <tr>
+                <tr data-order-age="1">
                   <td>#2841</td>
                   <td data-es="Cliente 01" data-en="Customer 01">Cliente 01</td>
                   <td><span class="status ok"><i aria-hidden="true"></i><span data-es="Pagado" data-en="Paid">Pagado</span></span></td>
                   <td>$128</td>
                 </tr>
-                <tr>
+                <tr data-order-age="3">
                   <td>#2840</td>
                   <td data-es="Cliente 02" data-en="Customer 02">Cliente 02</td>
                   <td><span class="status ok"><i aria-hidden="true"></i><span data-es="Pagado" data-en="Paid">Pagado</span></span></td>
                   <td>$64</td>
                 </tr>
-                <tr>
+                <tr data-order-age="12">
                   <td>#2839</td>
                   <td data-es="Cliente 03" data-en="Customer 03">Cliente 03</td>
                   <td><span class="status wait"><i aria-hidden="true"></i><span data-es="Pendiente" data-en="Pending">Pendiente</span></span></td>
                   <td>$212</td>
                 </tr>
-                <tr>
+                <tr data-order-age="22">
                   <td>#2838</td>
                   <td data-es="Cliente 04" data-en="Customer 04">Cliente 04</td>
                   <td><span class="status ok"><i aria-hidden="true"></i><span data-es="Pagado" data-en="Paid">Pagado</span></span></td>
                   <td>$89</td>
+                </tr>
+                <tr data-order-age="46" hidden>
+                  <td>#2837</td>
+                  <td data-es="Cliente 05" data-en="Customer 05">Cliente 05</td>
+                  <td><span class="status ok"><i aria-hidden="true"></i><span data-es="Pagado" data-en="Paid">Pagado</span></span></td>
+                  <td>$153</td>
                 </tr>
               </tbody>
             </table>
@@ -257,6 +306,6 @@
     </div>
   </footer>
 
-  <script src="../js/demos.js?v=9" defer></script>
+  <script src="../js/demos.js?v=10" defer></script>
 </body>
 </html>

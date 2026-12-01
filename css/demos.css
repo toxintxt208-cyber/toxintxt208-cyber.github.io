@@ -1063,15 +1063,52 @@ img {
   color: var(--d-accent);
 }
 
-.chart-line {
-  position: relative;
+.revenue-plot {
+  display: grid;
+  grid-template-columns: 3em minmax(0, 1fr);
+  gap: 8px;
+  align-items: stretch;
+  padding-block: 6px;
 }
 
-.chart-line svg {
+.revenue-scale {
+  position: relative;
+  font-size: 10px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--d-muted);
+}
+
+.revenue-scale span {
+  position: absolute;
+  inset-inline-end: 0;
+  transform: translateY(-50%);
+}
+
+.revenue-scale span:nth-child(1) { top: 0; }
+.revenue-scale span:nth-child(2) { top: calc(100% / 3); }
+.revenue-scale span:nth-child(3) { top: calc(200% / 3); }
+.revenue-scale span:nth-child(4) { top: 100%; }
+
+.revenue-plot svg {
   width: 100%;
   height: auto;
   overflow: visible;
 }
+
+.revenue-details {
+  margin-top: 12px;
+  font-size: 11px;
+  color: var(--d-muted);
+}
+
+.revenue-details summary { cursor: pointer; }
+.revenue-details summary:hover { color: var(--d-ink); }
+.revenue-details caption {
+  text-align: start;
+  padding-top: 8px;
+}
+.revenue-details .dash-table :is(th, td) { padding-inline: 5px; }
 
 .chart-legend {
   display: flex;
@@ -1115,9 +1152,9 @@ img {
   flex: none;
   border-radius: 50%;
   background: conic-gradient(
-    var(--d-accent) 0 62%,
-    #5b7cff 62% 84%,
-    #2b3b52 84% 100%
+    var(--d-accent) 0 var(--direct-end, 62%),
+    #5b7cff var(--direct-end, 62%) var(--search-end, 84%),
+    #2b3b52 var(--search-end, 84%) 100%
   );
 }
 
@@ -1172,38 +1209,44 @@ img {
   background: #2b3b52;
 }
 
-.bars {
+.sales-channels {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  text-align: center;
+  font-size: 10px;
+  color: var(--d-muted);
+}
+
+.sales-channels data {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  color: var(--d-ink);
+}
+
+.sales-bar {
   display: flex;
   align-items: flex-end;
-  gap: 8px;
   height: 132px;
+  margin-bottom: 8px;
   padding-top: 8px;
 }
 
-.bars span {
+.sales-bar span {
   position: relative;
-  flex: 1;
-  height: var(--h, 50%);
+  width: 100%;
+  height: var(--h);
   border-radius: 5px 5px 2px 2px;
   background: linear-gradient(180deg, rgba(60, 224, 198, 0.95), rgba(60, 224, 198, 0.18));
   transition: height 0.6s var(--ease);
 }
 
-.bars span::after {
+.sales-bar span::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
   height: 1px;
   background: rgba(8, 12, 18, 0.35);
-}
-
-.bars-axis {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 8px;
-  font-family: var(--font-mono);
-  font-size: 8.5px;
-  color: var(--d-muted);
 }
 
 .table-wrap {
