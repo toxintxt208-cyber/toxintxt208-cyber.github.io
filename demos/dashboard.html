@@ -6,9 +6,9 @@
   <title>Pulse — panel de datos de ejemplo | Portafolio</title>
   <meta name="description" content="Panel de ingresos, pedidos y conversión con gráficos, tablas y tres rangos de fechas de ejemplo." data-en-description="Revenue, orders and conversion dashboard with charts, tables and three sample date ranges.">
   <meta name="robots" content="noindex, follow">
-  <meta name="theme-color" content="#070b12">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b12'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='24' font-weight='700' fill='%233ce0c6' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../css/demos.css?v=9">
+  <meta name="theme-color" content="#25262c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232646b8'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='32' font-weight='700' fill='%23fcfaf5' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/demos.css?v=10">
 </head>
 
 <body class="theme-dash" data-title-es="Pulse — panel de datos de ejemplo | Portafolio" data-title-en="Pulse — sample data dashboard | Portfolio">
@@ -48,7 +48,10 @@
           <span data-es="Canales" data-en="Channels">Canales</span>
         </a>
         <a href="#pedidos" aria-label="Pedidos" data-es-aria="Pedidos" data-en-aria="Orders">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.6 1.6 0 0 0-1.4 1Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 4.5h12a1 1 0 0 1 1 1V20l-3.5-2-3.5 2-3.5-2L5 20V5.5a1 1 0 0 1 1-1Z"/>
+            <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h3.5"/>
+          </svg>
           <span data-es="Pedidos" data-en="Orders">Pedidos</span>
         </a>
       </nav>
@@ -77,37 +80,25 @@
 
       <section class="dash-kpis" aria-label="Indicadores principales" data-es-aria="Indicadores principales" data-en-aria="Key metrics">
         <article class="kpi">
-          <p class="kpi-label">
-            <span data-es="Ingresos" data-en="Revenue">Ingresos</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 6.5c0-2-2.2-3-5-3s-5 1-5 3 2 2.5 5 3 5 1 5 3-2.2 3-5 3-5-1-5-3"/></svg>
-          </p>
+          <p class="kpi-label" data-es="Ingresos" data-en="Revenue">Ingresos</p>
           <b class="kpi-value" data-kpi="revenue">$72.860</b>
           <span class="kpi-delta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg><span data-kpi-delta="revenue">+12,4%</span></span>
         </article>
 
         <article class="kpi">
-          <p class="kpi-label">
-            <span data-es="Pedidos" data-en="Orders">Pedidos</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1.2 13H4.8L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
-          </p>
+          <p class="kpi-label" data-es="Pedidos" data-en="Orders">Pedidos</p>
           <b class="kpi-value" data-kpi="orders">1.684</b>
           <span class="kpi-delta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg><span data-kpi-delta="orders">+9,6%</span></span>
         </article>
 
         <article class="kpi">
-          <p class="kpi-label">
-            <span data-es="Conversión" data-en="Conversion">Conversión</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M22 19H2"/></svg>
-          </p>
+          <p class="kpi-label" data-es="Conversión" data-en="Conversion">Conversión</p>
           <b class="kpi-value" data-kpi="conversion">4,1%</b>
           <span class="kpi-delta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg><span data-kpi-delta="conversion">+0,6%</span></span>
         </article>
 
         <article class="kpi">
-          <p class="kpi-label">
-            <span data-es="Cancelación" data-en="Churn">Cancelación</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6h5"/></svg>
-          </p>
+          <p class="kpi-label" data-es="Cancelación" data-en="Churn">Cancelación</p>
           <b class="kpi-value" data-kpi="churn">0,9%</b>
           <span class="kpi-delta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg><span data-kpi-delta="churn">-0,2%</span></span>
         </article>
@@ -130,22 +121,22 @@
                 <span data-revenue-tick>3.000</span>
                 <span data-revenue-tick>0</span>
               </div>
-              <svg viewBox="0 0 640 210" role="img" aria-label="Ingresos en USD del periodo seleccionado y del anterior" data-es-aria="Ingresos en USD del periodo seleccionado y del anterior" data-en-aria="Revenue in USD for the selected and previous periods">
+              <svg viewBox="0 0 640 210" preserveAspectRatio="none" role="img" aria-label="Ingresos en USD del periodo seleccionado y del anterior" data-es-aria="Ingresos en USD del periodo seleccionado y del anterior" data-en-aria="Revenue in USD for the selected and previous periods">
                 <defs>
                   <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#3ce0c6" stop-opacity="0.28"/>
-                    <stop offset="100%" stop-color="#3ce0c6" stop-opacity="0"/>
+                    <stop offset="0%" stop-opacity="0.18"/>
+                    <stop offset="100%" stop-opacity="0.02"/>
                   </linearGradient>
                 </defs>
-                <g stroke="rgba(140,180,220,0.12)" stroke-width="1">
-                  <line x1="0" y1="0" x2="640" y2="0"/>
-                  <line x1="0" y1="70" x2="640" y2="70"/>
-                  <line x1="0" y1="140" x2="640" y2="140"/>
-                  <line x1="0" y1="210" x2="640" y2="210"/>
+                <g class="revenue-grid" stroke-width="1">
+                  <line x1="0" y1="0" x2="640" y2="0" vector-effect="non-scaling-stroke"/>
+                  <line x1="0" y1="70" x2="640" y2="70" vector-effect="non-scaling-stroke"/>
+                  <line x1="0" y1="140" x2="640" y2="140" vector-effect="non-scaling-stroke"/>
+                  <line x1="0" y1="210" x2="640" y2="210" vector-effect="non-scaling-stroke"/>
                 </g>
                 <path data-revenue-area d="M0 125 L58 93 L116 107 L175 69 L233 81 L291 52 L349 91 L407 44 L465 60 L524 32 L582 50 L640 16 L640 210 L0 210 Z" fill="url(#areaFill)"/>
-                <path data-revenue-line d="M0 125 L58 93 L116 107 L175 69 L233 81 L291 52 L349 91 L407 44 L465 60 L524 32 L582 50 L640 16" fill="none" stroke="#3ce0c6" stroke-width="2.4" stroke-linecap="round"/>
-                <path data-revenue-previous d="M0 140 L58 122 L116 111 L175 91 L233 107 L291 76 L349 89 L407 76 L465 65 L524 49 L582 56 L640 27" fill="none" stroke="#5b7cff" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 5" opacity="0.75"/>
+                <path data-revenue-line d="M0 125 L58 93 L116 107 L175 69 L233 81 L291 52 L349 91 L407 44 L465 60 L524 32 L582 50 L640 16" fill="none" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+                <path data-revenue-previous d="M0 140 L58 122 L116 111 L175 91 L233 107 L291 76 L349 89 L407 76 L465 65 L524 49 L582 56 L640 27" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>
               </svg>
             </div>
             <div class="chart-legend">
