@@ -45,6 +45,8 @@ const translations = {
     "theme.light": "Claro",
     "theme.toDark": "Activar modo oscuro",
     "theme.toLight": "Activar modo claro",
+    "motion.enable": "Activar animaciones",
+    "motion.reduce": "Usar movimiento reducido",
     "hero.hello": "Hola,",
     "hero.introduction": "soy",
     "hero.role": "Desarrollo web y automatización",
@@ -139,6 +141,8 @@ const translations = {
     "theme.light": "Light",
     "theme.toDark": "Switch to dark mode",
     "theme.toLight": "Switch to light mode",
+    "motion.enable": "Enable animations",
+    "motion.reduce": "Use reduced motion",
     "hero.hello": "Hi,",
     "hero.introduction": "I’m",
     "hero.role": "Web development and automation",
@@ -193,6 +197,7 @@ const translations = {
 const DEFAULT_LANG = 'es';
 const SUPPORTED_LANGS = ['es', 'en'];
 const STORAGE_KEY = 'portfolio-lang';
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 let currentLang = DEFAULT_LANG;
 
@@ -387,6 +392,39 @@ function initScrollSpy() {
   }
 }
 
+function allowsMotion() {
+  return !reducedMotion.matches || document.documentElement.dataset.motion === 'full';
+}
+
+function initMotion(updateReveal) {
+  const root = document.documentElement;
+  const toggle = document.getElementById('motion-toggle');
+
+  function update() {
+    toggle.hidden = !reducedMotion.matches;
+    toggle.dataset.i18n = root.dataset.motion === 'full' ? 'motion.reduce' : 'motion.enable';
+    toggle.textContent = t(toggle.dataset.i18n);
+    updateReveal?.();
+  }
+
+  toggle.addEventListener('click', () => {
+    const enable = root.dataset.motion !== 'full';
+    if (enable) root.dataset.motion = 'full';
+    else delete root.dataset.motion;
+
+    try {
+      if (enable) localStorage.setItem('portfolio-motion', 'full');
+      else localStorage.removeItem('portfolio-motion');
+    } catch {
+      // The choice still works for this visit.
+    }
+    update();
+  });
+
+  reducedMotion.addEventListener('change', update);
+  update();
+}
+
 function initIntro() {
   const root = document.documentElement;
   if (!root.classList.contains('is-loading')) return;
@@ -399,7 +437,11 @@ function initIntro() {
   document.addEventListener('keydown', finish, { once: true });
   const cover = document.querySelector('.hero-project img');
   const titleFont = document.fonts?.load('700 1em "Space Grotesk"');
-  Promise.allSettled([titleFont, cover?.decode?.()]).then(finish);
+  // Let the loading cue paint before dismissing it on a cached visit.
+  const visibleTime = allowsMotion() ? new Promise((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => window.setTimeout(resolve, 240)));
+  }) : undefined;
+  Promise.allSettled([titleFont, cover?.decode?.(), visibleTime]).then(finish);
 }
 
 function initTheme() {
@@ -435,12 +477,14 @@ function initTheme() {
 function initReveal() {
   if (!('IntersectionObserver' in window)) return;
 
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const pending = new Set(document.querySelectorAll('[data-reveal]'));
   const observer = new IntersectionObserver((entries) => {
+    if (!allowsMotion()) return;
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       observer.unobserve(entry.target);
-      if (!motion.matches) entry.target.classList.add('just-revealed');
+      pending.delete(entry.target);
+      entry.target.classList.add('just-revealed');
     }
   }, { rootMargin: '0px 0px 36px 0px' });
 
@@ -450,7 +494,10 @@ function initReveal() {
 
   document.addEventListener('animationend', clearReveal);
   document.addEventListener('animationcancel', clearReveal);
-  document.querySelectorAll('[data-reveal]').forEach((item) => observer.observe(item));
+  return () => {
+    observer.disconnect();
+    if (allowsMotion()) pending.forEach((item) => observer.observe(item));
+  };
 }
 
 function initCopyEmail() {
@@ -483,8 +530,8 @@ document.querySelectorAll('[data-lang]').forEach((button) => {
 initMenu();
 applyLanguage(currentLang, false);
 initTheme();
+initMotion(initReveal());
 initIntro();
 initScrollSpy();
-initReveal();
 initCopyEmail();
 document.getElementById('year').textContent = String(new Date().getFullYear());

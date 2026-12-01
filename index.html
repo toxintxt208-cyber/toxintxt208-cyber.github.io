@@ -31,16 +31,19 @@
         document.documentElement.dataset.theme = 'dark';
         document.querySelector('meta[name="theme-color"]').content = '#111113';
       }
+      if (localStorage.getItem('portfolio-motion') === 'full') {
+        document.documentElement.dataset.motion = 'full';
+      }
     } catch {
-      // The light theme is the default when storage is unavailable.
+      // Use the default theme and system motion preference when storage is unavailable.
     }
     if (!location.hash || location.hash === '#inicio') {
       document.documentElement.classList.add('is-loading');
       window.setTimeout(() => document.documentElement.classList.remove('is-loading'), 1500);
     }
   </script>
-  <link rel="stylesheet" href="css/style.css?v=10">
-  <script src="js/script.js?v=14" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=11">
+  <script src="js/script.js?v=15" defer></script>
 </head>
 <body>
   <div class="page-loader" aria-hidden="true">
@@ -89,6 +92,7 @@
           <a class="button primary" href="#proyectos"><span data-i18n="hero.projects">Ver proyectos</span><span class="arrow" aria-hidden="true">↓</span></a>
           <a class="button" href="https://github.com/toxintxt208-cyber"><span data-i18n="hero.github">GitHub</span><span class="arrow" aria-hidden="true">↗</span></a>
         </div>
+        <button class="text-link motion-toggle" id="motion-toggle" type="button" data-i18n="motion.enable" hidden>Activar animaciones</button>
       </div>
       <div class="hero-media">
         <a class="hero-project" href="demos/dashboard.html" aria-label="Ver demo de Pulse" data-i18n-aria-label="hero.pulse">

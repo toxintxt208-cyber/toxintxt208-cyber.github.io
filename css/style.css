@@ -263,6 +263,7 @@ img { display: block; width: 100%; height: auto; }
   font-size: clamp(1rem, 1.35vw, 1.16rem);
 }
 .hero-actions, .contact-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+.motion-toggle { margin-top: 8px; padding: 0; }
 .button {
   display: inline-flex;
   align-items: center;
@@ -446,43 +447,39 @@ img { display: block; width: 100%; height: auto; }
   .project:hover .project-image img { transform: scale(1.025); }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  :where(html:not(.is-loading)) .hero-title-word { animation: title-reveal 540ms var(--ease) both; }
-  .hero-title-word + .hero-title-word { animation-delay: 45ms; }
-  .hero-title-line + .hero-title-line .hero-title-word { animation-delay: 100ms; }
+:where(html:not(.is-loading)) .hero-title-word { animation: title-reveal 540ms var(--ease) both; }
+.hero-title-word + .hero-title-word { animation-delay: 45ms; }
+.hero-title-line + .hero-title-line .hero-title-word { animation-delay: 100ms; }
 
-  :where(html:not(.is-loading)) :is(.hero-role, .hero-description) { animation: hero-in .42s var(--ease) .16s backwards; }
-  :where(html:not(.is-loading)) .hero-media { animation: hero-in .53s var(--ease) .08s both; }
+:where(html:not(.is-loading)) :is(.hero-role, .hero-description) { animation: hero-in .42s var(--ease) .16s backwards; }
+:where(html:not(.is-loading)) .hero-media { animation: hero-in .53s var(--ease) .08s both; }
 
-  [data-reveal="title"].just-revealed .section-title-text {
-    animation: title-reveal 540ms var(--ease);
-  }
-  [data-reveal="media"].just-revealed {
-    animation: project-slide 450ms var(--ease);
-  }
-  @keyframes project-slide { from { transform: translateY(10px); } }
+[data-reveal="title"].just-revealed .section-title-text { animation: title-reveal 540ms var(--ease); }
+[data-reveal="media"].just-revealed { animation: project-slide 450ms var(--ease); }
+@keyframes project-slide { from { transform: translateY(10px); } }
 
-  .is-loading .loader-track::before { animation: loader-progress 820ms var(--ease) infinite; }
-  :where(html:not(.is-loading)) .ambient-particles--intro::before,
-  .ambient-particles.just-revealed::before { animation: particle-drift 4200ms ease-in-out; }
-  @keyframes loader-progress {
-    from { transform: translateX(-105%); }
-    to { transform: translateX(245%); }
-  }
-  @keyframes particle-drift {
-    50% { transform: translate(5px, -15px); }
-  }
-
-  @keyframes title-reveal {
-    from { transform: translateY(120%); }
-    to { transform: translateY(0); }
-  }
-
-  @keyframes hero-in { from { opacity: .7; transform: translateY(10px); } }
+.is-loading .loader-track::before { animation: loader-progress 820ms var(--ease) infinite; }
+:where(html:not(.is-loading)) .ambient-particles--intro::before,
+.ambient-particles.just-revealed::before { animation: particle-drift 4200ms ease-in-out; }
+@keyframes loader-progress {
+  from { transform: translateX(-105%); }
+  to { transform: translateX(245%); }
+}
+@keyframes particle-drift {
+  50% { transform: translate(5px, -15px); }
 }
 
+@keyframes title-reveal {
+  from { transform: translateY(120%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes hero-in { from { opacity: .7; transform: translateY(10px); } }
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; animation: none !important; }
+  :root:not([data-motion="full"]) *,
+  :root:not([data-motion="full"]) *::before,
+  :root:not([data-motion="full"]) *::after { transition: none !important; animation: none !important; }
 }
 
 @media (max-width: 940px) {
