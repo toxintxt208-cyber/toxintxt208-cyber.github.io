@@ -40,8 +40,16 @@ const translations = {
     "contact.copy": "Copiar correo",
     "a11y.skip": "Saltar al contenido",
     "hero.eyebrow": "Portafolio de desarrollo",
-    "hero.role": "Desarrollo web / Programación",
-    "hero.body": "Portafolio de proyectos web, aplicaciones interactivas y propuestas digitales para diferentes necesidades.",
+    "loader.label": "Cargando portafolio",
+    "theme.dark": "Oscuro",
+    "theme.light": "Claro",
+    "theme.toDark": "Activar modo oscuro",
+    "theme.toLight": "Activar modo claro",
+    "hero.hello": "Hola,",
+    "hero.introduction": "soy",
+    "hero.role": "Desarrollo web y automatización",
+    "hero.body": "Construyo sitios web interactivos y herramientas en Python. Aquí puedes probar ocho demos y consultar el código de mis proyectos.",
+    "hero.pulse": "Ver demo de Pulse",
     "hero.projects": "Ver proyectos",
     "hero.github": "GitHub",
     "sobre-mi.heading": "Sobre mí",
@@ -126,8 +134,16 @@ const translations = {
     "contact.copy": "Copy email",
     "a11y.skip": "Skip to content",
     "hero.eyebrow": "Development portfolio",
-    "hero.role": "Web development / Programming",
-    "hero.body": "A portfolio of web projects, interactive applications and digital concepts for a range of needs.",
+    "loader.label": "Loading portfolio",
+    "theme.dark": "Dark",
+    "theme.light": "Light",
+    "theme.toDark": "Switch to dark mode",
+    "theme.toLight": "Switch to light mode",
+    "hero.hello": "Hi,",
+    "hero.introduction": "I’m",
+    "hero.role": "Web development and automation",
+    "hero.body": "I build interactive websites and Python tools. Try eight demos and browse my project code.",
+    "hero.pulse": "Open the Pulse demo",
     "hero.projects": "View projects",
     "hero.github": "GitHub",
     "sobre-mi.heading": "About me",
@@ -371,19 +387,69 @@ function initScrollSpy() {
   }
 }
 
-/* Observe visible rows. The base styles keep all content visible. */
-function initReveal() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-    !('IntersectionObserver' in window)) return;
+function initIntro() {
+  const root = document.documentElement;
+  if (!root.classList.contains('is-loading')) return;
 
+  function finish() {
+    root.classList.remove('is-loading');
+    document.removeEventListener('keydown', finish);
+  }
+
+  document.addEventListener('keydown', finish, { once: true });
+  const cover = document.querySelector('.hero-project img');
+  const titleFont = document.fonts?.load('700 1em "Space Grotesk"');
+  Promise.allSettled([titleFont, cover?.decode?.()]).then(finish);
+}
+
+function initTheme() {
+  const root = document.documentElement;
+  const toggle = document.getElementById('theme-toggle');
+  const label = toggle.querySelector('[data-i18n]');
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+
+  function applyTheme(theme) {
+    root.dataset.theme = theme;
+    const isDark = theme === 'dark';
+    label.dataset.i18n = isDark ? 'theme.light' : 'theme.dark';
+    toggle.dataset.i18nAriaLabel = isDark ? 'theme.toLight' : 'theme.toDark';
+    label.textContent = t(label.dataset.i18n);
+    toggle.setAttribute('aria-label', t(toggle.dataset.i18nAriaLabel));
+    themeColor.content = getComputedStyle(root).getPropertyValue('--paper').trim();
+  }
+
+  applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try {
+      localStorage.setItem('portfolio-theme', next);
+    } catch {
+      // Switching still works for this visit without storage.
+    }
+  });
+}
+
+/* Animate once as each item approaches the viewport. */
+function initReveal() {
+  if (!('IntersectionObserver' in window)) return;
+
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
-      entry.target.classList.add('just-revealed');
       observer.unobserve(entry.target);
+      if (!motion.matches) entry.target.classList.add('just-revealed');
     }
-  }, { threshold: 0.05 });
+  }, { rootMargin: '0px 0px 36px 0px' });
 
+  function clearReveal(event) {
+    event.target.closest('[data-reveal]')?.classList.remove('just-revealed');
+  }
+
+  document.addEventListener('animationend', clearReveal);
+  document.addEventListener('animationcancel', clearReveal);
   document.querySelectorAll('[data-reveal]').forEach((item) => observer.observe(item));
 }
 
@@ -416,6 +482,8 @@ document.querySelectorAll('[data-lang]').forEach((button) => {
 });
 initMenu();
 applyLanguage(currentLang, false);
+initTheme();
+initIntro();
 initScrollSpy();
 initReveal();
 initCopyEmail();

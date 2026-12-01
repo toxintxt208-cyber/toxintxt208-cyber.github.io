@@ -3,44 +3,71 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a0a0a">
+  <meta name="theme-color" content="#f3eada">
   <meta name="description" content="Portafolio de proyectos web, aplicaciones interactivas y propuestas digitales para diferentes necesidades.">
   <title>Yanni Josue Huayta Equice — Portafolio</title>
   <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://toxintxt208-cyber.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Portafolio Developer Industrial">
+  <meta property="og:site_name" content="Portafolio de Yanni Josue Huayta Equice">
+  <meta property="og:url" content="https://toxintxt208-cyber.github.io/">
   <meta property="og:locale" content="es_BO">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="Yanni Josue Huayta Equice — Portafolio">
   <meta property="og:description" content="Portafolio de proyectos web, aplicaciones interactivas y propuestas digitales para diferentes necesidades.">
-  <meta property="og:image" content="assets/images/social/portafolio.png?v=11">
+  <meta property="og:image" content="https://toxintxt208-cyber.github.io/assets/images/social/portafolio.png?v=11">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Portada del portafolio con el nombre Yanni Josue Huayta Equice">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="assets/images/social/portafolio.png?v=11">
+  <meta name="twitter:image" content="https://toxintxt208-cyber.github.io/assets/images/social/portafolio.png?v=11">
   <meta name="twitter:image:alt" content="Portada del portafolio con el nombre Yanni Josue Huayta Equice">
-  <link rel="icon" href="assets/icons/brand-mark.svg?v=8">
+  <link rel="icon" href="assets/icons/brand-mark.svg?v=9">
   <link rel="preload" as="font" href="assets/fonts/space-grotesk.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=9">
-  <script src="js/script.js?v=13" defer></script>
+  <script>
+    try {
+      if (localStorage.getItem('portfolio-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+        document.querySelector('meta[name="theme-color"]').content = '#111113';
+      }
+    } catch {
+      // The light theme is the default when storage is unavailable.
+    }
+    if (!location.hash || location.hash === '#inicio') {
+      document.documentElement.classList.add('is-loading');
+      window.setTimeout(() => document.documentElement.classList.remove('is-loading'), 1500);
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=10">
+  <script src="js/script.js?v=14" defer></script>
 </head>
 <body>
+  <div class="page-loader" aria-hidden="true">
+    <div class="loader-inner">
+      <span class="loader-brand">Y<span class="brand-slash">/</span>H</span>
+      <span class="loader-label" data-i18n="loader.label">Cargando portafolio</span>
+      <span class="loader-track"></span>
+    </div>
+  </div>
   <a class="skip-link" href="#contenido"><span data-i18n="a11y.skip">Saltar al contenido</span></a>
   <header class="site-header">
     <nav class="nav wrap" id="nav" aria-label="Navegación principal" data-i18n-aria-label="nav.label">
       <a class="brand" href="#inicio" aria-label="Yanni Josue Huayta Equice"><span aria-hidden="true">Y<span class="brand-slash">/</span>H</span></a>
       <ul class="nav-links" id="nav-links"><li><a class="nav-link" href="#inicio" data-nav="inicio" aria-current="location"><span data-i18n="nav.inicio">Inicio</span></a></li>
-<li><a class="nav-link" href="#sobre-mi" data-nav="sobre-mi"><span data-i18n="nav.sobre-mi">Sobre mí</span></a></li>
+
 <li><a class="nav-link" href="#proyectos" data-nav="proyectos"><span data-i18n="nav.proyectos">Proyectos</span></a></li>
 <li><a class="nav-link" href="#comerciales" data-nav="comerciales"><span data-i18n="nav.comerciales">Demos comerciales</span></a></li>
+<li><a class="nav-link" href="#sobre-mi" data-nav="sobre-mi"><span data-i18n="nav.sobre-mi">Sobre mí</span></a></li>
 <li><a class="nav-link" href="#contacto" data-nav="contacto"><span data-i18n="nav.contacto">Contacto</span></a></li></ul>
       <div class="nav-actions">
         <div class="languages" role="group" aria-label="Seleccionar idioma" data-i18n-aria-label="nav.lang">
           <button type="button" data-lang="es" aria-pressed="true" lang="es">ES</button>
           <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
         </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activar modo oscuro" data-i18n-aria-label="theme.toDark" hidden>
+          <span class="theme-icon" aria-hidden="true"></span><span data-i18n="theme.dark">Oscuro</span>
+        </button>
         <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Abrir menú">
           <span aria-hidden="true"></span><span aria-hidden="true"></span>
         </button>
@@ -48,57 +75,101 @@
     </nav>
   </header>
   <main id="contenido" tabindex="-1">
-    <section class="hero" id="inicio" tabindex="-1" aria-labelledby="hero-title">
-      <div class="wrap hero-inner grid">
-        <div class="hero-eyebrow">
-          <span data-i18n="hero.eyebrow">Portafolio de desarrollo</span>
-          <span aria-hidden="true">YH / WEB</span>
-        </div>
-        <h1 id="hero-title"><span><b>Yanni Josue</b></span><span><b>Huayta Equice</b></span></h1>
-        <div class="hero-role"><span data-i18n="hero.role">Desarrollo web / Programación</span></div>
-        <div class="hero-detail">
-          <p data-i18n="hero.body">Portafolio de proyectos web, aplicaciones interactivas y propuestas digitales para diferentes necesidades.</p>
-          <div class="hero-actions">
-            <a class="button primary" href="#proyectos"><span data-i18n="hero.projects">Ver proyectos</span><span class="arrow" aria-hidden="true">↓</span></a>
-            <a class="button" href="https://github.com/toxintxt208-cyber"><span data-i18n="hero.github">GitHub</span><span class="arrow" aria-hidden="true">↗</span></a>
-          </div>
+  <section class="hero" id="inicio" tabindex="-1" aria-labelledby="hero-title">
+    <div class="ambient-particles ambient-particles--intro" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-content">
+        <h1 id="hero-title">
+          <span class="hero-title-line"><span class="hero-title-word" data-i18n="hero.hello">Hola,</span> <span class="hero-title-word" data-i18n="hero.introduction">soy</span></span>
+          <span class="hero-title-line"><span class="hero-title-word">Josué</span></span>
+        </h1>
+        <p class="hero-role" data-i18n="hero.role">Desarrollo web y automatización</p>
+        <p class="hero-description" data-i18n="hero.body">Construyo sitios web interactivos y herramientas en Python. Aquí puedes probar ocho demos y consultar el código de mis proyectos.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#proyectos"><span data-i18n="hero.projects">Ver proyectos</span><span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="button" href="https://github.com/toxintxt208-cyber"><span data-i18n="hero.github">GitHub</span><span class="arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
-    </section>
-  <section class="section paper" id="sobre-mi" tabindex="-1" aria-labelledby="sobre-mi-title">
-    <div class="wrap">
-      <header class="section-head grid">
-        <span class="section-no" aria-hidden="true">/ 01</span>
-        <h2 id="sobre-mi-title" data-i18n="sobre-mi.heading">Sobre mí</h2>
-        
-      </header>
-            <div class="about grid">
-        <div class="about-body"><p data-i18n="about.p1">Soy Yanni Josue Huayta Equice, programador interesado en el desarrollo web y en la creación de soluciones digitales que combinen funcionalidad, diseño y facilidad de uso.</p>
-<p data-i18n="about.p2">Mi enfoque está orientado a construir páginas web organizadas, interactivas y adaptables a diferentes dispositivos, prestando especial atención a la estructura del código, la experiencia del usuario y los detalles visuales.</p>
-<p data-i18n="about.p3">A través de este portafolio presento diferentes proyectos y demostraciones que exploran las posibilidades del desarrollo web, desde aplicaciones interactivas hasta sitios orientados a restaurantes, comercios y catálogos digitales.</p>
-<p data-i18n="about.p4">Busco que cada proyecto tenga una identidad propia y responda a un propósito concreto, evitando diseños repetitivos y priorizando interfaces claras, accesibles y funcionales.</p>
-<p data-i18n="about.p5">Este espacio reúne mis proyectos, experimentos y propuestas de desarrollo, con el objetivo de seguir perfeccionando mis conocimientos y explorar nuevas formas de resolver necesidades mediante la tecnología.</p></div>
-        <aside class="skills" id="habilidades" aria-labelledby="skills-title">
-          <h3 id="skills-title" data-i18n="skills.title">Tecnologías y herramientas</h3>
-          <dl>
-            <dt><span data-i18n="skills.web">Web</span></dt><dd>HTML, CSS, JavaScript</dd>
-            <dt><span data-i18n="skills.programming">Programación</span></dt><dd>Python, C++</dd>
-            <dt><span data-i18n="skills.tools">Herramientas</span></dt><dd>Git, GitHub, Linux, VS Code</dd>
-          </dl>
-        </aside>
+      <div class="hero-media">
+        <a class="hero-project" href="demos/dashboard.html" aria-label="Ver demo de Pulse" data-i18n-aria-label="hero.pulse">
+          <span class="hero-project-top">
+            <strong>Pulse</strong>
+            <span class="hero-project-action"><span data-i18n="pulse.open">Ver demo</span><span class="arrow" aria-hidden="true">↗</span></span>
+          </span>
+          <img src="assets/images/previews/pulse-portada.webp"
+            srcset="assets/images/previews/pulse-portada-800.webp 800w, assets/images/previews/pulse-portada.webp 1200w"
+            sizes="(max-width: 400px) calc(100vw - 40px), (max-width: 860px) 90vw, (max-width: 1422px) 43vw, 600px"
+            alt="Captura de la interfaz de Pulse" data-i18n-alt="pulse.alt" width="1200" height="750" fetchpriority="high" decoding="async">
+        </a>
       </div>
     </div>
   </section>
-  <section class="section " id="proyectos" tabindex="-1" aria-labelledby="proyectos-title">
+  <section class="section work-section" id="proyectos" tabindex="-1" aria-labelledby="proyectos-title">
+    <div class="ambient-particles" data-reveal="particles" aria-hidden="true"></div>
     <div class="wrap">
-      <header class="section-head grid">
-        <span class="section-no" aria-hidden="true">/ 02</span>
-        <h2 id="proyectos-title" data-i18n="proyectos.heading">Proyectos</h2>
+      <header class="section-head">
+        <h2 id="proyectos-title" class="section-title" data-reveal="title"><span class="section-title-text" data-i18n="proyectos.heading">Proyectos</span></h2>
         <p class="section-lead" data-i18n="proyectos.lead">Un proyecto de automatización en Python y cuatro demos interactivas.</p>
       </header>
-            <article class="feature grid" id="smart-file-organizer" data-reveal>
+      <div class="project-deck">
+<article class="project grid" aria-labelledby="pulse-title">
+          <div class="project-copy">
+            <p class="project-index"><span data-i18n="pulse.kind">Panel de datos</span></p>
+            <h3 id="pulse-title">Pulse</h3>
+            <p data-i18n="pulse.body">Consulta ingresos, pedidos y conversión en tres periodos y compara los resultados en gráficos y tablas.</p>
+            <ul class="tech"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SVG</li></ul>
+            <div class="project-actions">
+              <a class="text-link" href="demos/dashboard.html"><span data-i18n="pulse.open">Ver demo</span><span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://github.com/toxintxt208-cyber/pulse-dashboard"><span data-i18n="pulse.github">Ver en GitHub</span><span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <figure class="project-image" data-reveal="media">
+            <img src="assets/images/previews/pulse.webp?v=11" srcset="assets/images/previews/pulse-800.webp?v=11 800w, assets/images/previews/pulse.webp?v=11 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1340px) 46vw, 600px" alt="Captura de la interfaz de Pulse" data-i18n-alt="pulse.alt" width="1200" height="750" loading="lazy" decoding="async">
+          </figure>
+        </article>
+<article class="project grid" id="nova" aria-labelledby="nova-title">
+          <div class="project-copy">
+            <p class="project-index"><span data-i18n="nova.kind">Comercio electrónico</span></p>
+            <h3 id="nova-title">NOVA</h3>
+            <p data-i18n="nova.body">Tienda de audio y objetos de diseño. Filtra el catálogo y comprueba cómo cambian las cantidades y el total del carrito.</p>
+            <ul class="tech"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <div class="project-actions">
+              <a class="text-link" href="demos/ecommerce.html"><span data-i18n="nova.open">Ver demo</span><span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://github.com/toxintxt208-cyber/nova-tienda"><span data-i18n="nova.github">Ver en GitHub</span><span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <figure class="project-image" data-reveal="media">
+            <img src="assets/images/previews/nova.webp?v=9" srcset="assets/images/previews/nova-800.webp?v=9 800w, assets/images/previews/nova.webp?v=9 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1340px) 46vw, 600px" alt="Captura de la interfaz de NOVA" data-i18n-alt="nova.alt" width="1200" height="750" loading="lazy" decoding="async">
+          </figure>
+        </article>
+<article class="project grid" aria-labelledby="northline-title">
+          <div class="project-copy">
+            <p class="project-index"><span data-i18n="northline.kind">Sitio corporativo</span></p>
+            <h3 id="northline-title">Northline</h3>
+            <p data-i18n="northline.body">Presenta servicios y un proceso de trabajo. Un selector permite recorrer escenarios ilustrativos del proyecto.</p>
+            <ul class="tech"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <a class="text-link" href="demos/landing.html"><span data-i18n="northline.open">Ver demo</span><span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+          <figure class="project-image" data-reveal="media">
+            <img src="assets/images/previews/northline.webp?v=9" srcset="assets/images/previews/northline-800.webp?v=9 800w, assets/images/previews/northline.webp?v=9 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1340px) 46vw, 600px" alt="Captura de la interfaz de Northline" data-i18n-alt="northline.alt" width="1200" height="750" loading="lazy" decoding="async">
+          </figure>
+        </article>
+<article class="project grid" aria-labelledby="forma-title">
+          <div class="project-copy">
+            <p class="project-index"><span data-i18n="forma.kind">Galería editorial</span></p>
+            <h3 id="forma-title">FORMA</h3>
+            <p data-i18n="forma.body">Recorre una selección fotográfica en una retícula asimétrica y abre las imágenes en una galería navegable por teclado.</p>
+            <ul class="tech"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <a class="text-link" href="demos/creative.html"><span data-i18n="forma.open">Ver demo</span><span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+          <figure class="project-image" data-reveal="media">
+            <img src="assets/images/previews/forma.webp?v=9" srcset="assets/images/previews/forma-800.webp?v=9 800w, assets/images/previews/forma.webp?v=9 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1340px) 46vw, 600px" alt="Captura de la interfaz de FORMA" data-i18n-alt="forma.alt" width="1200" height="750" loading="lazy" decoding="async">
+          </figure>
+        </article>
+      </div>
+<article class="feature grid" id="smart-file-organizer">
         <div>
-          <p class="project-index"><span aria-hidden="true">01</span> <span data-i18n="organizer.kind">Proyecto publicado · Automatización</span></p>
+          <p class="project-index"><span data-i18n="organizer.kind">Proyecto publicado · Automatización</span></p>
           <h3>Smart File Organizer</h3>
           <p data-i18n="organizer.body">Un proyecto en Python que clasifica archivos en carpetas según su extensión y registra los movimientos.</p>
           <ul class="tech"><li>Python</li><li>pathlib</li><li>shutil</li></ul>
@@ -123,125 +194,95 @@
           </details>
         </div>
       </article>
-        <article class="project grid" id="nova" data-reveal aria-labelledby="nova-title">
-          <div class="project-copy">
-            <p class="project-index"><span aria-hidden="true">02</span> <span data-i18n="nova.kind">Comercio electrónico</span></p>
-            <h3 id="nova-title">NOVA</h3>
-            <p data-i18n="nova.body">Tienda de audio y objetos de diseño. Filtra el catálogo y comprueba cómo cambian las cantidades y el total del carrito.</p>
-            <ul class="tech"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-            <div class="project-actions">
-              <a class="text-link" href="demos/ecommerce.html"><span data-i18n="nova.open">Ver demo</span><span class="arrow" aria-hidden="true">↗</span></a>
-              <a class="text-link" href="https://github.com/toxintxt208-cyber/nova-tienda"><span data-i18n="nova.github">Ver en GitHub</span><span class="arrow" aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <figure class="project-image">
-            <img src="assets/images/previews/nova.webp?v=9" srcset="assets/images/previews/nova-800.webp?v=9 800w, assets/images/previews/nova.webp?v=9 1200w" sizes="auto, (max-width: 640px) 92vw, (max-width: 1700px) 61vw, 1030px" alt="Captura de la interfaz de NOVA" data-i18n-alt="nova.alt" width="1200" height="750" loading="lazy" decoding="async">
-          </figure>
-        </article>
-        <article class="project grid" data-reveal aria-labelledby="pulse-title">
-          <div class="project-copy">
-            <p class="project-index"><span aria-hidden="true">03</span> <span data-i18n="pulse.kind">Panel de datos</span></p>
-            <h3 id="pulse-title">Pulse</h3>
-            <p data-i18n="pulse.body">Consulta ingresos, pedidos y conversión en tres periodos y compara los resultados en gráficos y tablas.</p>
-            <ul class="tech"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SVG</li></ul>
-            <div class="project-actions">
-              <a class="text-link" href="demos/dashboard.html"><span data-i18n="pulse.open">Ver demo</span><span class="arrow" aria-hidden="true">↗</span></a>
-              <a class="text-link" href="https://github.com/toxintxt208-cyber/pulse-dashboard"><span data-i18n="pulse.github">Ver en GitHub</span><span class="arrow" aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <figure class="project-image">
-            <img src="assets/images/previews/pulse.webp?v=11" srcset="assets/images/previews/pulse-800.webp?v=11 800w, assets/images/previews/pulse.webp?v=11 1200w" sizes="auto, (max-width: 640px) 92vw, (max-width: 1700px) 61vw, 1030px" alt="Captura de la interfaz de Pulse" data-i18n-alt="pulse.alt" width="1200" height="750" loading="lazy" decoding="async">
-          </figure>
-        </article>
-        <article class="project grid" data-reveal aria-labelledby="northline-title">
-          <div class="project-copy">
-            <p class="project-index"><span aria-hidden="true">04</span> <span data-i18n="northline.kind">Sitio corporativo</span></p>
-            <h3 id="northline-title">Northline</h3>
-            <p data-i18n="northline.body">Presenta servicios y un proceso de trabajo. Un selector permite recorrer escenarios ilustrativos del proyecto.</p>
-            <ul class="tech"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-            <a class="text-link" href="demos/landing.html"><span data-i18n="northline.open">Ver demo</span><span class="arrow" aria-hidden="true">↗</span></a>
-          </div>
-          <figure class="project-image">
-            <img src="assets/images/previews/northline.webp?v=9" srcset="assets/images/previews/northline-800.webp?v=9 800w, assets/images/previews/northline.webp?v=9 1200w" sizes="auto, (max-width: 640px) 92vw, (max-width: 1700px) 61vw, 1030px" alt="Captura de la interfaz de Northline" data-i18n-alt="northline.alt" width="1200" height="750" loading="lazy" decoding="async">
-          </figure>
-        </article>
-        <article class="project grid" data-reveal aria-labelledby="forma-title">
-          <div class="project-copy">
-            <p class="project-index"><span aria-hidden="true">05</span> <span data-i18n="forma.kind">Galería editorial</span></p>
-            <h3 id="forma-title">FORMA</h3>
-            <p data-i18n="forma.body">Recorre una selección fotográfica en una retícula asimétrica y abre las imágenes en una galería navegable por teclado.</p>
-            <ul class="tech"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-            <a class="text-link" href="demos/creative.html"><span data-i18n="forma.open">Ver demo</span><span class="arrow" aria-hidden="true">↗</span></a>
-          </div>
-          <figure class="project-image">
-            <img src="assets/images/previews/forma.webp?v=9" srcset="assets/images/previews/forma-800.webp?v=9 800w, assets/images/previews/forma.webp?v=9 1200w" sizes="auto, (max-width: 640px) 92vw, (max-width: 1700px) 61vw, 1030px" alt="Captura de la interfaz de FORMA" data-i18n-alt="forma.alt" width="1200" height="750" loading="lazy" decoding="async">
-          </figure>
-        </article>
     </div>
   </section>
-  <section class="section paper" id="comerciales" tabindex="-1" aria-labelledby="comerciales-title">
+  <section class="section business-section" id="comerciales" tabindex="-1" aria-labelledby="comerciales-title">
+    <div class="ambient-particles" data-reveal="particles" aria-hidden="true"></div>
     <div class="wrap">
-      <header class="section-head grid">
-        <span class="section-no" aria-hidden="true">/ 03</span>
-        <h2 id="comerciales-title" data-i18n="comerciales.heading">Ejemplos de páginas web para negocios</h2>
+      <header class="section-head">
+        <h2 id="comerciales-title" class="section-title" data-reveal="title"><span class="section-title-text" data-i18n="comerciales.heading">Ejemplos de páginas web para negocios</span></h2>
         <p class="section-lead" data-i18n="comerciales.lead">Cuatro propuestas demostrativas para restaurantes, cafeterías y comercios. Cada una explora un flujo distinto.</p>
       </header>
-              <article class="project grid" data-reveal aria-labelledby="brasa-title">
+      <div class="commercial-deck">
+<article class="project grid" aria-labelledby="brasa-title">
           <div class="project-copy">
-            <p class="project-index"><span aria-hidden="true">06</span> <span data-i18n="brasa.kind">Restaurante de parrilla</span></p>
+            <p class="project-index"><span data-i18n="brasa.kind">Restaurante de parrilla</span></p>
             <h3 id="brasa-title">BRASA 01</h3>
             <p data-i18n="brasa.body">Carta en bolivianos, búsqueda por plato y galería de cocina. Prueba una reserva con fecha, horario y número de personas.</p>
             <ul class="tech"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Forms</li></ul>
             <a class="text-link" href="demos/brasa.html"><span data-i18n="brasa.open">Ver demo</span><span class="arrow" aria-hidden="true">↗</span></a>
           </div>
-          <figure class="project-image">
-            <img src="assets/images/previews/brasa.webp?v=9" srcset="assets/images/previews/brasa-800.webp?v=9 800w, assets/images/previews/brasa.webp?v=9 1200w" sizes="auto, (max-width: 640px) 92vw, (max-width: 1700px) 61vw, 1030px" alt="Captura de la interfaz de BRASA 01" data-i18n-alt="brasa.alt" width="1200" height="750" loading="lazy" decoding="async">
+          <figure class="project-image" data-reveal="media">
+            <img src="assets/images/previews/brasa.webp?v=9" srcset="assets/images/previews/brasa-800.webp?v=9 800w, assets/images/previews/brasa.webp?v=9 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1000px) 43vw, 425px" alt="Captura de la interfaz de BRASA 01" data-i18n-alt="brasa.alt" width="1200" height="750" loading="lazy" decoding="async">
           </figure>
         </article>
-        <article class="project grid" data-reveal aria-labelledby="origen-title">
+<article class="project grid" aria-labelledby="origen-title">
           <div class="project-copy">
-            <p class="project-index"><span aria-hidden="true">07</span> <span data-i18n="origen.kind">Cafetería</span></p>
+            <p class="project-index"><span data-i18n="origen.kind">Cafetería</span></p>
             <h3 id="origen-title">ORIGEN CAFÉ</h3>
             <p data-i18n="origen.body">Cafés, bebidas frías y postres. Arma un pedido de prueba y consulta las cantidades y el total.</p>
             <ul class="tech"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
             <a class="text-link" href="demos/origen.html"><span data-i18n="origen.open">Ver demo</span><span class="arrow" aria-hidden="true">↗</span></a>
           </div>
-          <figure class="project-image">
-            <img src="assets/images/previews/origen.webp?v=9" srcset="assets/images/previews/origen-800.webp?v=9 800w, assets/images/previews/origen.webp?v=9 1200w" sizes="auto, (max-width: 640px) 92vw, (max-width: 1700px) 61vw, 1030px" alt="Captura de la interfaz de ORIGEN CAFÉ" data-i18n-alt="origen.alt" width="1200" height="750" loading="lazy" decoding="async">
+          <figure class="project-image" data-reveal="media">
+            <img src="assets/images/previews/origen.webp?v=9" srcset="assets/images/previews/origen-800.webp?v=9 800w, assets/images/previews/origen.webp?v=9 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1000px) 43vw, 425px" alt="Captura de la interfaz de ORIGEN CAFÉ" data-i18n-alt="origen.alt" width="1200" height="750" loading="lazy" decoding="async">
           </figure>
         </article>
-        <article class="project grid" data-reveal aria-labelledby="distrito-title">
+<article class="project grid" aria-labelledby="distrito-title">
           <div class="project-copy">
-            <p class="project-index"><span aria-hidden="true">08</span> <span data-i18n="distrito.kind">Ropa urbana</span></p>
+            <p class="project-index"><span data-i18n="distrito.kind">Ropa urbana</span></p>
             <h3 id="distrito-title">DISTRITO 01</h3>
             <p data-i18n="distrito.body">Busca prendas, elige talla y cantidad y vuelve más tarde para recuperar la bolsa guardada en tu navegador.</p>
             <ul class="tech"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>localStorage</li></ul>
             <a class="text-link" href="demos/distrito.html"><span data-i18n="distrito.open">Ver demo</span><span class="arrow" aria-hidden="true">↗</span></a>
           </div>
-          <figure class="project-image">
-            <img src="assets/images/previews/distrito.webp?v=9" srcset="assets/images/previews/distrito-800.webp?v=9 800w, assets/images/previews/distrito.webp?v=9 1200w" sizes="auto, (max-width: 640px) 92vw, (max-width: 1700px) 61vw, 1030px" alt="Captura de la interfaz de DISTRITO 01" data-i18n-alt="distrito.alt" width="1200" height="750" loading="lazy" decoding="async">
+          <figure class="project-image" data-reveal="media">
+            <img src="assets/images/previews/distrito.webp?v=9" srcset="assets/images/previews/distrito-800.webp?v=9 800w, assets/images/previews/distrito.webp?v=9 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1000px) 43vw, 425px" alt="Captura de la interfaz de DISTRITO 01" data-i18n-alt="distrito.alt" width="1200" height="750" loading="lazy" decoding="async">
           </figure>
         </article>
-        <article class="project grid" data-reveal aria-labelledby="nexo-title">
+<article class="project grid" aria-labelledby="nexo-title">
           <div class="project-copy">
-            <p class="project-index"><span aria-hidden="true">09</span> <span data-i18n="nexo.kind">Comercio de tecnología</span></p>
+            <p class="project-index"><span data-i18n="nexo.kind">Comercio de tecnología</span></p>
             <h3 id="nexo-title">NEXO TECH</h3>
             <p data-i18n="nexo.body">Filtra dispositivos por categoría o precio, compara especificaciones y simula una compra.</p>
             <ul class="tech"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
             <a class="text-link" href="demos/nexo.html"><span data-i18n="nexo.open">Ver demo</span><span class="arrow" aria-hidden="true">↗</span></a>
           </div>
-          <figure class="project-image">
-            <img src="assets/images/previews/nexo.webp?v=9" srcset="assets/images/previews/nexo-800.webp?v=9 800w, assets/images/previews/nexo.webp?v=9 1200w" sizes="auto, (max-width: 640px) 92vw, (max-width: 1700px) 61vw, 1030px" alt="Captura de la interfaz de NEXO TECH" data-i18n-alt="nexo.alt" width="1200" height="750" loading="lazy" decoding="async">
+          <figure class="project-image" data-reveal="media">
+            <img src="assets/images/previews/nexo.webp?v=9" srcset="assets/images/previews/nexo-800.webp?v=9 800w, assets/images/previews/nexo.webp?v=9 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1000px) 43vw, 425px" alt="Captura de la interfaz de NEXO TECH" data-i18n-alt="nexo.alt" width="1200" height="750" loading="lazy" decoding="async">
           </figure>
         </article>
+      </div>
     </div>
   </section>
-  <section class="section " id="contacto" tabindex="-1" aria-labelledby="contacto-title">
+  <section class="section paper" id="sobre-mi" tabindex="-1" aria-labelledby="sobre-mi-title">
     <div class="wrap">
       <header class="section-head grid">
-        <span class="section-no" aria-hidden="true">/ 04</span>
-        <h2 id="contacto-title" data-i18n="contacto.heading">Contacto</h2>
-        
+        <h2 id="sobre-mi-title" class="section-title" data-reveal="title"><span class="section-title-text" data-i18n="sobre-mi.heading">Sobre mí</span></h2>
+
+      </header>
+            <div class="about grid">
+        <div class="about-body"><p data-i18n="about.p1">Soy Yanni Josue Huayta Equice, programador interesado en el desarrollo web y en la creación de soluciones digitales que combinen funcionalidad, diseño y facilidad de uso.</p>
+<p data-i18n="about.p2">Mi enfoque está orientado a construir páginas web organizadas, interactivas y adaptables a diferentes dispositivos, prestando especial atención a la estructura del código, la experiencia del usuario y los detalles visuales.</p>
+<p data-i18n="about.p3">A través de este portafolio presento diferentes proyectos y demostraciones que exploran las posibilidades del desarrollo web, desde aplicaciones interactivas hasta sitios orientados a restaurantes, comercios y catálogos digitales.</p>
+<p data-i18n="about.p4">Busco que cada proyecto tenga una identidad propia y responda a un propósito concreto, evitando diseños repetitivos y priorizando interfaces claras, accesibles y funcionales.</p>
+<p data-i18n="about.p5">Este espacio reúne mis proyectos, experimentos y propuestas de desarrollo, con el objetivo de seguir perfeccionando mis conocimientos y explorar nuevas formas de resolver necesidades mediante la tecnología.</p></div>
+        <aside class="skills" id="habilidades" aria-labelledby="skills-title">
+          <h3 id="skills-title" data-i18n="skills.title">Tecnologías y herramientas</h3>
+          <dl>
+            <dt><span data-i18n="skills.web">Web</span></dt><dd>HTML, CSS, JavaScript</dd>
+            <dt><span data-i18n="skills.programming">Programación</span></dt><dd>Python, C++</dd>
+            <dt><span data-i18n="skills.tools">Herramientas</span></dt><dd>Git, GitHub, Linux, VS Code</dd>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <section class="section contact-section" id="contacto" tabindex="-1" aria-labelledby="contacto-title">
+    <div class="wrap">
+      <header class="section-head grid">
+        <h2 id="contacto-title" class="section-title" data-reveal="title"><span class="section-title-text" data-i18n="contacto.heading">Contacto</span></h2>
+
       </header>
             <div class="contact grid">
         <p class="contact-name">Yanni Josue Huayta Equice</p>
