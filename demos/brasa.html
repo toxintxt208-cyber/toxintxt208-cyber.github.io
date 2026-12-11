@@ -1,91 +1,194 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-BO" data-type="place">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Parrilla ficticia con carta en bolivianos, búsqueda por plato, galería y simulador de reservas." data-en-description="Fictional grill restaurant with a menu in bolivianos, dish search, a gallery and a booking simulator.">
-  <title>BRASA 01 — carta y reservas simuladas | Portafolio</title>
-  <meta name="robots" content="noindex, follow">
-  <link rel="icon" href="../assets/icons/brand-mark.svg?v=8">
-  <link rel="stylesheet" href="../css/commerce.css?v=8">
-  <link rel="stylesheet" href="../css/brasa.css?v=8">
-  <script src="../js/demos.js?v=10" defer></script>
-  <script src="../js/commerce.js?v=8" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F5F5DC">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="BRASA, una propuesta gastronómica inspirada en los sabores y las tradiciones de Oruro, Bolivia.">
+  <meta name="page-type" content="place">
+  <meta name="page-kind" content="place">
+  <meta name="site-kind" content="other">
+  <title>BRASA | Sabores de Oruro</title>
+  <link rel="icon" href="brasa/assets/brasa.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="brasa/css/brasa.css">
+  <script src="brasa/js/contenido.js" defer></script>
+  <script src="brasa/js/reservas.js" defer></script>
+  <script src="brasa/js/brasa.js" defer></script>
 </head>
-<body class="theme-brasa" data-commerce="brasa" data-title-es="BRASA 01 — carta y reservas simuladas | Portafolio" data-title-en="BRASA 01 — menu and mock bookings | Portfolio">
-  <a href="#demo-main" class="skip-link" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
-  <header class="demo-bar utility">
-    <a href="../index.html#comerciales" class="demo-back" data-es="← Portafolio" data-en="← Portfolio">← Portafolio</a>
-    <span class="utility-note" data-es="Demo conceptual" data-en="Concept demo">Demo conceptual</span>
-    <div class="utility-languages" role="group" aria-label="Idioma" data-es-aria="Idioma" data-en-aria="Language">
-      <button type="button" data-demo-lang="es" aria-pressed="true" lang="es">ES</button>
-      <button type="button" data-demo-lang="en" aria-pressed="false" lang="en">EN</button>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+    <symbol id="icon-share" viewBox="0 0 24 24"><path d="m8 11 8-4m-8 6 8 4"/><circle cx="5" cy="12" r="3"/><circle cx="19" cy="5.5" r="3"/><circle cx="19" cy="18.5" r="3"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+    <symbol id="icon-bag" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8zM9 9V6a3 3 0 0 1 6 0v3"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></symbol>
+    <symbol id="icon-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="9.5" r="1.5"/><path d="m5 17 4-4 3 3 4-5 4 5"/></symbol>
+    <symbol id="icon-tiktok" viewBox="0 0 24 24"><path d="M14 3v12a4 4 0 1 1-4-4m4-8a5 5 0 0 0 6 5"/></symbol>
+    <symbol id="icon-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.7"/><path d="M17 7h.01"/></symbol>
+    <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M14.5 21v-8H18l.5-4h-4V7c0-1 .5-2 2-2h2V2.5H16c-3.5 0-5 2-5 5.2V9H7.5v4H11v8"/></symbol>
+    <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.7 7.4L4 20l1-3.6a8.5 8.5 0 1 1 15.5-4.7Z"/><path d="M9 8.1c-.4.1-1 .4-1 1.4.1 1.5 2.7 4.7 5.4 5.5 1.6.5 2.4-.6 2.6-1.2l-2.1-1.1-.9.8c-1.3-.5-2.5-1.5-3.1-2.8l.7-.8-1-1.9Z"/></symbol>
+  </svg>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="header" data-header data-enter>
+    <div class="shell header-inner">
+      <a href="#inicio" class="wordmark" aria-label="BRASA, inicio"><span class="brand-flame" aria-hidden="true"></span>BRASA</a>
+      <button type="button" class="nav-toggle icon-button" aria-controls="navegacion" aria-expanded="false" hidden>
+        <svg class="icon nav-open" aria-hidden="true"><use href="#icon-menu"/></svg>
+        <svg class="icon nav-close" aria-hidden="true"><use href="#icon-close"/></svg>
+        <span class="sr-only">Abrir menú</span>
+      </button>
+      <nav class="nav" id="navegacion" aria-label="Navegación principal">
+        <a href="#inicio" aria-current="location">Inicio</a>
+        <a href="#historia">Nuestra historia</a>
+        <a href="#especialidades">Especialidades</a>
+        <a href="#menu">Menú</a>
+        <a href="#galeria">Galería</a>
+        <a href="#reservas">Reservas y pedidos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a class="header-cta" href="https://wa.me/" data-reserve-whatsapp target="_blank" rel="noopener noreferrer" aria-label="Reservar por WhatsApp">Reservar <svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a>
     </div>
   </header>
-  <main id="demo-main" tabindex="-1">
-    <nav class="local-nav layout" aria-label="BRASA 01">
-      <a class="wordmark" href="#demo-main">BRASA 01</a>
-      <ul><li><a href="#carta" data-es="Carta" data-en="Menu">Carta</a></li><li><a href="#galeria" data-es="Galería" data-en="Gallery">Galería</a></li><li><a href="#reserva" data-es="Reserva" data-en="Booking">Reserva</a></li></ul>
-    </nav>
-
-    <section class="brasa-hero" aria-labelledby="brand-title">
-      <div class="layout brasa-title">
-        <p class="kicker" data-es="Cocina a la brasa" data-en="Charcoal cooking">Cocina a la brasa</p>
-        <h1 id="brand-title">BRASA <em>01</em></h1>
-        <div><a href="#carta" class="c-btn" data-es="Ver carta" data-en="View menu">Ver carta</a><a href="#reserva" class="c-btn subtle" data-es="Probar reserva" data-en="Try a booking">Probar reserva</a></div>
-      </div>
-      <img src="../assets/images/commerce/brasa.webp?v=9" srcset="../assets/images/commerce/brasa-800.webp?v=9 800w, ../assets/images/commerce/brasa.webp?v=9 1440w" sizes="100vw" width="1440" height="960" alt="Corte a la parrilla, maíz y pimientos sobre una bandeja de hierro" data-es-alt="Corte a la parrilla, maíz y pimientos sobre una bandeja de hierro" data-en-alt="Grilled steak, corn and peppers on a cast-iron platter" fetchpriority="high">
-    </section>
-    <section class="layout c-section" id="carta" aria-labelledby="menu-title">
-      <header class="section-label"><h2 id="menu-title" data-es="Carta digital" data-en="Digital menu">Carta digital</h2><p data-es="Precios ficticios en bolivianos" data-en="Sample prices in bolivianos">Precios ficticios en bolivianos</p></header>
-      <fieldset class="filters" data-enhance disabled><legend class="sr-only"><span data-es="Filtrar catálogo" data-en="Filter catalog">Filtrar catálogo</span></legend><label><span data-es="Buscar" data-en="Search">Buscar</span><input type="search" data-search autocomplete="off"></label><label><span data-es="Categoría" data-en="Category">Categoría</span><select data-category><option value="all" data-es="Todas" data-en="All">Todas</option><option value="grill" data-es="Parrilla" data-en="Grill">Parrilla</option><option value="sides" data-es="Guarniciones" data-en="Sides">Guarniciones</option><option value="dessert" data-es="Postres" data-en="Desserts">Postres</option></select></label><button class="c-btn subtle" type="button" data-clear-filters><span data-es="Quitar filtros" data-en="Clear filters">Quitar filtros</span></button></fieldset><p class="filter-status" role="status" data-filter-status></p>
-      <div class="menu-columns" data-products><article class="dish" data-category-item="grill">
-  <div><h3 data-product-name data-es="Bife al carbón" data-en="Charcoal steak">Bife al carbón</h3><p data-product-description data-es="Corte a la brasa con salsa de hierbas." data-en="Charcoal-grilled cut with herb sauce.">Corte a la brasa con salsa de hierbas.</p></div>
-  <strong>Bs 89</strong></article>
-<article class="dish" data-category-item="grill">
-  <div><h3 data-product-name data-es="Costillas ahumadas" data-en="Smoked ribs">Costillas ahumadas</h3><p data-product-description data-es="Costillas con glaseado de ají y miel." data-en="Ribs glazed with chili and honey.">Costillas con glaseado de ají y miel.</p></div>
-  <strong>Bs 78</strong></article>
-<article class="dish" data-category-item="grill">
-  <div><h3 data-product-name data-es="Pollo a las brasas" data-en="Charcoal chicken">Pollo a las brasas</h3><p data-product-description data-es="Pollo marinado con limón, ajo y comino." data-en="Chicken marinated with lime, garlic and cumin.">Pollo marinado con limón, ajo y comino.</p></div>
-  <strong>Bs 58</strong></article>
-<article class="dish" data-category-item="sides">
-  <div><h3 data-product-name data-es="Choclo asado" data-en="Grilled corn">Choclo asado</h3><p data-product-description data-es="Maíz con mantequilla y perejil." data-en="Corn with butter and parsley.">Maíz con mantequilla y perejil.</p></div>
-  <strong>Bs 18</strong></article>
-<article class="dish" data-category-item="sides">
-  <div><h3 data-product-name data-es="Verduras a la brasa" data-en="Grilled vegetables">Verduras a la brasa</h3><p data-product-description data-es="Pimiento, cebolla morada y calabacín." data-en="Peppers, red onion and zucchini.">Pimiento, cebolla morada y calabacín.</p></div>
-  <strong>Bs 24</strong></article>
-<article class="dish" data-category-item="sides">
-  <div><h3 data-product-name data-es="Papas doradas" data-en="Roasted potatoes">Papas doradas</h3><p data-product-description data-es="Papas rústicas con romero y sal gruesa." data-en="Rustic potatoes with rosemary and sea salt.">Papas rústicas con romero y sal gruesa.</p></div>
-  <strong>Bs 20</strong></article>
-<article class="dish" data-category-item="dessert">
-  <div><h3 data-product-name data-es="Piña asada" data-en="Grilled pineapple">Piña asada</h3><p data-product-description data-es="Piña caliente con canela." data-en="Warm pineapple with cinnamon.">Piña caliente con canela.</p></div>
-  <strong>Bs 23</strong></article>
-<article class="dish" data-category-item="dessert">
-  <div><h3 data-product-name data-es="Brownie tibio" data-en="Warm brownie">Brownie tibio</h3><p data-product-description data-es="Chocolate oscuro y helado de vainilla." data-en="Dark chocolate and vanilla ice cream.">Chocolate oscuro y helado de vainilla.</p></div>
-  <strong>Bs 29</strong></article></div><p class="empty" data-filter-empty hidden data-es="No encontramos resultados. Prueba con otra búsqueda o quita los filtros." data-en="No results. Try another search or clear the filters.">No encontramos resultados. Prueba con otra búsqueda o quita los filtros.</p>
-    </section>
-    <section class="brasa-gallery c-section" id="galeria" aria-labelledby="gallery-title">
-      <div class="layout"><h2 id="gallery-title" data-es="De la parrilla" data-en="From the grill">De la parrilla</h2>
-        <div class="food-photos">
-          <figure><img src="../assets/images/commerce/brasa-maiz.webp?v=9" srcset="../assets/images/commerce/brasa-maiz-720.webp?v=9 720w, ../assets/images/commerce/brasa-maiz.webp?v=9 1440w" sizes="(min-width: 1450px) 715px, 48vw" width="1440" height="960" alt="Maíz a la parrilla con mantequilla de hierbas" data-es-alt="Maíz a la parrilla con mantequilla de hierbas" data-en-alt="Grilled corn with herb butter" loading="lazy" fetchpriority="low" decoding="async"><figcaption data-es="Choclo al fuego" data-en="Charcoal corn">Choclo al fuego</figcaption></figure>
-          <figure><img src="../assets/images/commerce/brasa-verduras.webp?v=9" srcset="../assets/images/commerce/brasa-verduras-720.webp?v=9 720w, ../assets/images/commerce/brasa-verduras.webp?v=9 1440w" sizes="(min-width: 1450px) 715px, 48vw" width="1440" height="960" alt="Verduras asadas sobre un plato oscuro" data-es-alt="Verduras asadas sobre un plato oscuro" data-en-alt="Grilled vegetables on dark stoneware" loading="lazy" fetchpriority="low" decoding="async"><figcaption data-es="Verduras a la brasa" data-en="Grilled vegetables">Verduras a la brasa</figcaption></figure>
+  <main id="contenido" tabindex="-1">
+    <section id="inicio" class="hero" aria-labelledby="titulo" tabindex="-1">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow hero-place" data-enter><span></span> Oruro, Bolivia</p>
+          <h1 id="titulo"><span><span data-enter>El sabor</span></span>
+            <span><em data-enter>de Oruro.</em></span></h1>
+          <p class="hero-description" data-enter>Platos de la cocina orureña para disfrutar en la mesa o llevar a casa.</p>
+          <div class="hero-actions" data-enter>
+            <a class="button button-primary" href="https://wa.me/" data-reserve-whatsapp target="_blank" rel="noopener noreferrer" aria-label="Reservar mesa por WhatsApp"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg> Reservar mesa</a>
+            <a class="button button-outline" href="https://wa.me/" data-delivery-whatsapp target="_blank" rel="noopener noreferrer" aria-label="Pedir a domicilio por WhatsApp"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg> Pedir a domicilio</a>
+          </div>
+          <a href="#menu" class="hero-scroll" data-enter><span class="icon-button"><svg class="icon" aria-hidden="true"><use href="#icon-down"/></svg></span> Explorar menú</a>
+        </div>
+        <div class="hero-visual" data-hero-visual>
+          <img class="hero-poster" src="brasa/assets/brasa-oruro.webp" width="478" height="850" alt="Vista aérea de la ciudad de Oruro" fetchpriority="high">
+          <video class="hero-motion" src="brasa/assets/brasa-portada.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+          <button type="button" class="icon-button video-control" data-video-control aria-label="Pausar video" hidden><svg class="icon" aria-hidden="true"><use href="#icon-pause"/></svg></button>
         </div>
       </div>
     </section>
-    <section class="layout c-section booking" id="reserva" aria-labelledby="booking-title">
-      <div><h2 id="booking-title" data-es="Prueba una reserva" data-en="Try a booking">Prueba una reserva</h2><p data-es="Elige una fecha futura, un turno y el tamaño de tu mesa. La simulación no envía datos." data-en="Choose a future date, a seating time and your party size. The simulation sends no data.">Elige una fecha futura, un turno y el tamaño de tu mesa. La simulación no envía datos.</p></div>
-      <form id="booking-form">
-        <fieldset data-enhance disabled>
-          <legend class="sr-only"><span data-es="Datos de la mesa" data-en="Table details">Datos de la mesa</span></legend>
-          <label><span data-es="Fecha" data-en="Date">Fecha</span><input type="date" name="date" required></label>
-          <label><span data-es="Horario" data-en="Time">Horario</span><select name="time" required><option value="" data-es="Selecciona un turno" data-en="Select a time">Selecciona un turno</option><option value="18:00" data-es="18:00" data-en="18:00">18:00</option><option value="19:00" data-es="19:00" data-en="19:00">19:00</option><option value="20:00" data-es="20:00" data-en="20:00">20:00</option><option value="21:00" data-es="21:00" data-en="21:00">21:00</option></select></label>
-          <label><span data-es="Personas" data-en="Guests">Personas</span><input type="number" name="guests" min="1" max="8" step="1" value="2" required inputmode="numeric"></label>
-          <button class="c-btn" type="submit"><span data-es="Simular reserva" data-en="Simulate booking">Simular reserva</span></button>
-        </fieldset>
-        <p class="message" id="booking-status" role="status"></p>
-      </form>
+
+    <section id="historia" class="section story" aria-labelledby="historia-titulo" tabindex="-1">
+      <div class="shell story-grid">
+        <div class="story-photo" data-reveal>
+          <img src="brasa/assets/platillos/chorizos-rancheria.webp" srcset="brasa/assets/platillos/chorizos-rancheria-560.webp 560w, brasa/assets/platillos/chorizos-rancheria.webp 1448w" sizes="(max-width: 740px) 90vw, 45vw" width="1448" height="1086" loading="lazy" decoding="async" alt="Chorizos de la Ranchería con pan, mote y ensalada">
+        </div>
+        <div class="story-copy" data-reveal data-moment="type">
+          <p class="eyebrow"><span></span> Nuestra historia</p>
+          <h2 id="historia-titulo">Raíces <em>de nuestra mesa.</em></h2>
+          <p>En la cocina orureña conviven el cordero, el charque de llama, la papa, el chuño y el mote. Son ingredientes que atraviesan generaciones y que dan a cada familia su manera de preparar y compartir la mesa.</p>
+          <a class="button button-primary" href="#especialidades">Conocer las especialidades <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="especialidades" class="section specialties" aria-labelledby="especialidades-titulo" tabindex="-1">
+      <div class="shell">
+        <div class="section-heading" data-reveal>
+          <div><p class="eyebrow"><span></span> Especialidades</p><h2 id="especialidades-titulo">El corazón <em>de nuestra cocina</em></h2></div>
+        </div>
+        <div class="specialty-list" data-specialties></div>
+      </div>
+    </section>
+
+    <section id="menu" class="section menu-section" aria-labelledby="menu-titulo" tabindex="-1">
+      <div class="shell">
+        <div class="section-heading" data-reveal>
+          <div><p class="eyebrow"><span></span> Menú</p><h2 id="menu-titulo">Sabores <em>de Oruro</em></h2><p>Tradiciones que se sirven en cada plato.</p></div>
+          <label class="search" hidden data-search-box><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><span class="sr-only">Buscar platos o ingredientes</span><input data-search type="search" placeholder="Buscar un plato" autocomplete="off"></label>
+        </div>
+        <p class="preview-note">Precios referenciales en bolivianos. La carta de BRASA está pendiente de confirmación.</p>
+        <p class="sr-only" role="status" data-results></p>
+        <p class="empty-search" data-empty hidden>No encontramos platos con esa búsqueda.</p>
+        <div class="dish-grid" data-dishes></div>
+        <noscript><p>Activa JavaScript para explorar las fichas y las imágenes de los platos.</p></noscript>
+      </div>
+    </section>
+
+    <section id="galeria" class="section gallery-section" aria-labelledby="galeria-titulo" tabindex="-1">
+      <div class="shell">
+        <div class="section-heading" data-reveal>
+          <div><p class="eyebrow"><span></span> Galería</p><h2 id="galeria-titulo">La mesa <em>en imágenes</em></h2></div>
+          <p data-gallery-note>Las siete fotografías originales se incorporarán en su orden de entrega.</p>
+        </div>
+        <div class="gallery" data-gallery></div>
+      </div>
+    </section>
+
+    <section id="reservas" class="section reservations" aria-labelledby="reservas-titulo" tabindex="-1">
+      <div class="shell reservations-grid">
+        <div data-reveal>
+          <p class="eyebrow"><span></span> Reservas y pedidos</p>
+          <h2 id="reservas-titulo">En nuestra mesa <em>o en la tuya.</em></h2>
+          <p>Reserva una mesa o consulta la disponibilidad de entrega por WhatsApp.</p>
+        </div>
+        <div id="para-llevar" data-reveal>
+          <div class="reservation-actions" id="domicilio">
+            <a class="button button-outline" href="https://wa.me/" data-reserve-whatsapp target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg> Reservar por WhatsApp</a>
+            <a class="button button-outline" href="https://wa.me/" data-delivery-whatsapp target="_blank" rel="noopener noreferrer" aria-label="Pedir a domicilio por WhatsApp"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg> Pedir a domicilio</a>
+          </div>
+          <p class="reservation-note" id="whatsapp-ejemplo">Enlaces de ejemplo. WhatsApp abre con el mensaje listo para elegir un contacto.</p>
+        </div>
+      </div>
     </section>
   </main>
-  <footer class="demo-footer c-footer"><div class="layout"><b>BRASA 01</b><p><span data-es="Restaurante ficticio. Reservas simuladas." data-en="Fictional restaurant. Simulated bookings.">Restaurante ficticio. Reservas simuladas.</span></p><a href="../index.html#comerciales" data-es="Volver al portafolio ↗" data-en="Back to portfolio ↗">Volver al portafolio ↗</a></div></footer>
+
+  <footer id="contacto" class="footer" aria-labelledby="contacto-titulo" tabindex="-1">
+    <div class="shell footer-grid">
+      <div><a href="#inicio" class="wordmark" aria-label="BRASA, inicio"><span class="brand-flame" aria-hidden="true"></span>BRASA</a><p>El sabor de nuestra tierra.</p></div>
+      <div><h2>Explora</h2><a href="#historia">Nuestra historia</a><a href="#menu">Menú</a><a href="#especialidades">Especialidades</a><a href="#galeria">Galería</a></div>
+      <div><h2 id="contacto-titulo">Contacto</h2><p>Oruro, Bolivia</p><a href="https://wa.me/" data-reserve-whatsapp target="_blank" rel="noopener noreferrer">Reservar por WhatsApp</a><a href="https://wa.me/" data-delivery-whatsapp target="_blank" rel="noopener noreferrer" aria-label="Pedir a domicilio por WhatsApp">Pedir a domicilio</a><div class="footer-socials" data-footer-socials></div><p class="footer-note" id="aviso-redes">Los enlaces de ejemplo abren cada plataforma.</p></div>
+    </div>
+    <div class="shell footer-base"><a href="../index.html#comerciales">← Volver al portafolio</a><a href="#inicio">Volver al inicio ↑</a></div>
+  </footer>
+  <div class="social-dock" data-social-dock hidden>
+    <button type="button" class="icon-button social-toggle" aria-controls="redes-flotantes" aria-expanded="false" aria-label="Mostrar redes sociales"><svg class="icon" aria-hidden="true"><use href="#icon-share"/></svg></button>
+    <nav class="social-rail" id="redes-flotantes" aria-label="Redes sociales" data-social-rail inert></nav>
+  </div>
+
+  <dialog class="dish-dialog" id="dish-dialog" aria-labelledby="dish-dialog-title">
+    <article class="dialog-panel">
+      <button type="button" class="icon-button close-dialog" aria-label="Cerrar detalle" data-close><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+      <div class="dialog-media" data-dish-dialog-media hidden></div>
+      <div class="dialog-content">
+        <p class="eyebrow"><span></span> Ficha gastronómica</p><h2 id="dish-dialog-title"></h2>
+        <div class="price-details" data-dish-price></div>
+        <p data-dish-context></p>
+        <dl><dt>Ingredientes</dt><dd data-dish-ingredients></dd><dt>Guarniciones y variantes</dt><dd data-dish-sides></dd><dt>Preparación</dt><dd data-dish-preparation></dd></dl>
+        <div class="dish-sources" data-dish-sources></div>
+      </div>
+    </article>
+  </dialog>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Fotografía de la galería">
+    <div class="lightbox-panel">
+      <button class="icon-button lightbox-close" type="button" aria-label="Cerrar galería" data-close><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+      <div data-lightbox-image></div>
+      <div class="lightbox-controls"><button class="icon-button previous" type="button" aria-label="Fotografía anterior" data-previous><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button><p aria-live="polite" data-lightbox-caption></p><button class="icon-button" type="button" aria-label="Fotografía siguiente" data-next><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button></div>
+    </div>
+  </dialog>
+
+  <template id="dish-template">
+    <article class="dish-card" data-reveal>
+      <div class="dish-media" data-dish-media hidden></div>
+      <div class="dish-body">
+        <p class="dish-mark" data-dish-mark></p>
+        <h3 data-dish-name></h3>
+        <p class="dish-description" data-dish-description></p>
+        <p class="dish-ingredients" data-card-ingredients></p>
+        <div class="dish-actions">
+          <button class="text-link" type="button" data-discover>Descubrir plato <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+        </div>
+      </div>
+    </article>
+  </template>
 </body>
 </html>

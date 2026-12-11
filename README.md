@@ -43,7 +43,7 @@ La imagen social de 1200 × 630 está en `assets/images/social/portafolio.png`. 
 | `demos/dashboard.html` | **Pulse.** Rangos de 7, 30 y 90 días, indicadores, gráficos y navegación entre paneles. |
 | `demos/landing.html` | **Northline.** Servicios, proceso y selector de escenarios de uso ficticios. |
 | `demos/creative.html` | **FORMA.** Galería de seis fotografías con ampliación, navegación por flechas y cierre con Escape. |
-| `demos/brasa.html` | **BRASA 01.** Carta en bolivianos, búsqueda, categorías, galería y simulador de reservas. |
+| `demos/brasa.html` | **BRASA 01.** Cocina orureña, carta con precios referenciales, galería y enlaces de ejemplo para reservar y pedir por WhatsApp. |
 | `demos/origen.html` | **ORIGEN CAFÉ.** Cafés calientes y fríos, postres y resumen del pedido. |
 | `demos/distrito.html` | **DISTRITO 01.** Búsqueda, categorías, tallas, cantidades y bolsa guardada en el navegador. |
 | `demos/nexo.html` | **NEXO TECH.** Búsqueda, categorías, topes de precio, comparación de dos o tres artículos y carrito. |
