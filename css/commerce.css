@@ -96,6 +96,9 @@ label { display: grid; align-content: start; gap: 5px; min-width: 0; font-size: 
 .c-footer .layout { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 20px; padding-block: 18px; font-size: .86rem; }
 .c-footer p { color: var(--muted); }
 .c-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+.c-footer .demo-footer-links { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.c-footer .demo-next { gap: .35em; }
+.c-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .is-preview { --bar: 0px; }
 .is-preview .utility, .is-preview .c-footer { display: none; }
 

@@ -11,6 +11,8 @@ const uiText = {
   es: {
     added: 'Añadido al carrito',
     cart: 'Carrito',
+    receiptOne: 'Compra simulada: 1 artículo por {total}.',
+    receiptMany: 'Compra simulada: {count} artículos por {total}.',
     remove: 'Quitar una unidad de',
     increase: 'Añadir una unidad de',
     period: 'Últimos {days} días'
@@ -18,6 +20,8 @@ const uiText = {
   en: {
     added: 'Added to cart',
     cart: 'Cart',
+    receiptOne: 'Simulated purchase: 1 item for {total}.',
+    receiptMany: 'Simulated purchase: {count} items for {total}.',
     remove: 'Remove one unit of',
     increase: 'Add one unit of',
     period: 'Last {days} days'
@@ -135,7 +139,11 @@ function initStore() {
   const list = dialog.querySelector('[data-cart-items]');
   const empty = dialog.querySelector('[data-cart-empty]');
   const total = dialog.querySelector('[data-cart-total]');
+  const checkout = dialog.querySelector('[data-cart-checkout]');
+  const result = dialog.querySelector('[data-cart-result]');
   const basket = new Map();
+  let cartSummary;
+  let receipt;
 
   function renderCart() {
     const active = document.activeElement;
@@ -177,6 +185,12 @@ function initStore() {
     cartCount.textContent = String(count);
     total.textContent = currency.format(amount);
     empty.hidden = count > 0;
+    checkout.disabled = count === 0;
+    cartSummary = { count, amount };
+    result.textContent = receipt
+      ? t(receipt.count === 1 ? 'receiptOne' : 'receiptMany')
+        .replace('{count}', receipt.count).replace('{total}', currency.format(receipt.amount))
+      : '';
     if (activeRow) {
       const matching = list.querySelector(
         `[data-cart-row="${activeRow.dataset.cartRow}"] [data-cart-action="${activeAction}"]`
@@ -186,6 +200,7 @@ function initStore() {
   }
 
   function changeQuantity(product, step) {
+    receipt = undefined;
     const quantity = (basket.get(product) || 0) + step;
     if (quantity > 0) basket.set(product, quantity);
     else basket.delete(product);
@@ -204,6 +219,13 @@ function initStore() {
   }
 
   cartButton.addEventListener('click', () => dialog.showModal());
+  checkout.addEventListener('click', () => {
+    if (!basket.size) return;
+    receipt = cartSummary;
+    basket.clear();
+    renderCart();
+    result.focus();
+  });
   document.addEventListener('demo-language-change', renderCart);
   renderCart();
 
@@ -272,6 +294,7 @@ function initDashboard() {
   const line = document.querySelector('[data-revenue-line]');
   const area = document.querySelector('[data-revenue-area]');
   const previous = document.querySelector('[data-revenue-previous]');
+  const exportButton = document.querySelector('[data-export-revenue]');
   const links = Array.from(document.querySelectorAll('.dash-nav a'));
   let activeRange = '30d';
 
@@ -384,6 +407,18 @@ function initDashboard() {
       update(activeRange);
     });
   });
+  exportButton.addEventListener('click', () => {
+    const { revenue, previousRevenue } = dashData[activeRange];
+    const rows = revenue.map((value, index) => [index + 1, value, previousRevenue[index]].join(','));
+    const csv = ['interval,revenue_usd,previous_revenue_usd', ...rows].join('\r\n');
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const download = document.createElement('a');
+    download.href = url;
+    download.download = `pulse-revenue-${activeRange}.csv`;
+    download.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  exportButton.hidden = false;
   document.addEventListener('demo-language-change', () => update(activeRange));
   window.addEventListener('hashchange', updateNav);
   updateNav();
@@ -393,22 +428,21 @@ function initDashboard() {
 
 /* ---------- Escenarios de Northline ---------- */
 function initScenarios() {
-  const quotes = Array.from(document.querySelectorAll('.corp-scenario'));
-  if (quotes.length < 2) return;
+  const choices = document.querySelector('.corp-scenario-choices');
+  if (!choices) return;
 
-  const next = document.querySelector('[data-quote-next]');
-  const prev = document.querySelector('[data-quote-prev]');
-  const position = document.querySelector('[data-quote-position]');
-  let index = 0;
+  const buttons = [...choices.querySelectorAll('button')];
+  function show(selected) {
+    for (const button of buttons) {
+      const active = button === selected;
+      button.setAttribute('aria-pressed', String(active));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+    }
+  }
 
-  const show = (nextIndex) => {
-    index = (nextIndex + quotes.length) % quotes.length;
-    quotes.forEach((quote, i) => quote.classList.toggle('is-active', i === index));
-    position.textContent = `${index + 1} / ${quotes.length}`;
-  };
-
-  if (next) next.addEventListener('click', () => show(index + 1));
-  if (prev) prev.addEventListener('click', () => show(index - 1));
+  buttons.forEach((button) => button.addEventListener('click', () => show(button)));
+  show(buttons[0]);
+  choices.hidden = false;
 }
 
 /* ---------- Galería creativa ---------- */
@@ -420,6 +454,7 @@ function initLightbox() {
   const caption = dialog.querySelector('[data-lightbox-caption]');
   const close = dialog.querySelector('[data-lightbox-close]');
   const error = dialog.querySelector('[data-lightbox-error]');
+  const download = dialog.querySelector('[data-lightbox-download]');
   const items = Array.from(document.querySelectorAll('.cr-item'));
   let index = 0;
 
@@ -430,6 +465,8 @@ function initLightbox() {
     image.hidden = false;
     image.alt = item.dataset[lang + 'Alt'] || '';
     image.src = item.dataset.full;
+    download.setAttribute('href', item.dataset.full);
+    download.hidden = false;
     const title = item.dataset[lang === 'es' ? 'captionEs' : 'captionEn'];
     caption.textContent = `${index + 1} / ${items.length} · ${title}`;
   }
@@ -452,6 +489,8 @@ function initLightbox() {
   image.addEventListener('error', () => {
     image.hidden = true;
     error.hidden = false;
+    if (document.activeElement === download) close.focus();
+    download.hidden = true;
   });
 
   close.addEventListener('click', () => dialog.close());

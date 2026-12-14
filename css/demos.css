@@ -433,9 +433,11 @@ img {
 
 .demo-footer-links {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 18px;
+  gap: 0 18px;
 }
+.demo-footer-links a { display: inline-flex; align-items: center; gap: .35em; min-height: 44px; }
 
 /* ==========================================================================
    5. NOVA — E-commerce
@@ -1661,9 +1663,7 @@ img {
 
 .corp-testimonial {
   display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 30px;
+  gap: 22px;
   padding: clamp(28px, 4vw, 46px);
   border-radius: 26px;
   background: #14150f;
@@ -1704,31 +1704,24 @@ img {
   background: linear-gradient(140deg, #2447ff, #8ea0ff);
 }
 
-.corp-testimonial-nav {
+.corp-scenario-choices {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
-
-.corp-testimonial-nav button {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid rgba(244, 242, 236, 0.22);
+.corp-scenario-choices button {
+  min-height: 44px;
+  padding-inline: 14px;
+  border-radius: var(--d-control);
+  border: 1px solid rgb(244 242 236 / .45);
   color: #f4f2ec;
-  transition: background 0.25s var(--ease), color 0.25s var(--ease);
 }
-
-.corp-testimonial-nav button:hover {
+.corp-scenario-choices button:is(:hover, [aria-pressed="true"]) {
   background: #f4f2ec;
-  color: #14150f;
+  color: #202b51;
 }
-
-.corp-testimonial-nav svg {
-  width: 14px;
-  height: 14px;
-}
+.corp-testimonial :focus-visible { outline-color: #f4f2ec; }
+.corp-scenarios { display: grid; gap: 22px; }
 
 .corp-cta {
   display: grid;
@@ -2318,7 +2311,10 @@ img {
 .store-basket li { padding-block: 14px; border-bottom: 1px solid var(--d-line); }
 .store-basket-total { margin-top: 18px; font-weight: 650; }
 .store-basket-total output { color: var(--d-accent); font-size: 1.3rem; }
-.basket-control, .lightbox-controls button {
+.store-basket-checkout { margin-top: 14px; }
+.store-basket-checkout:disabled { opacity: .58; cursor: default; }
+.store-basket-result:not(:empty) { margin-top: 12px; font-weight: 600; }
+.basket-control, .lightbox-controls :is(button, a) {
   display: grid;
   place-items: center;
   min-width: 40px;
@@ -2333,14 +2329,22 @@ img {
 .kpi-delta svg.trend-down { transform: scaleY(-1); }
 .table-wrap:focus-visible { outline-offset: -3px; }
 .dash-nav a { min-height: 42px; }
+.dash-export {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding-inline: 10px;
+  border: 1px solid var(--d-line-strong);
+  border-radius: var(--d-control);
+  font-size: .82rem;
+  font-weight: 650;
+}
+.dash-export:hover { color: var(--d-accent); border-color: var(--d-accent); }
 
 .corp-hero h1 { letter-spacing: -0.062em; }
 .corp-hero-media { border-radius: var(--d-radius); }
 .corp-hero-media img { border-radius: var(--d-radius); }
 .corp-service { border-radius: var(--d-radius); }
 .corp-cta { border-radius: var(--d-radius); }
-.corp-testimonial-nav button { width: 44px; height: 44px; }
-.quote-position { align-self: center; color: #d7d9e2; font-variant-numeric: tabular-nums; }
 
 .cr-hero {
   display: grid;
@@ -2363,12 +2367,13 @@ img {
 .cr-lightbox :focus-visible { outline-color: #fbb29f; }
 .lightbox-controls {
   display: flex;
-  justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
   padding: 10px 14px;
 }
-.lightbox-controls button { border-color: rgb(255 255 255 / 0.30); }
-.lightbox-controls button:hover { background: rgb(255 255 255 / 0.12); }
+.lightbox-controls :is(button, a) { min-height: 44px; border-color: rgb(255 255 255 / .30); }
+.lightbox-controls :is(button, a):hover { background: rgb(255 255 255 / .12); }
 .lightbox-error { padding: 24px 16px; }
 
 @media (max-width: 780px) {
@@ -2420,8 +2425,6 @@ img {
 .theme-corp { --d-accent: #293caa; --d-focus: #293caa; --d-radius: 8px; }
 .theme-corp .corp-hero-media img { object-position: center 41%; }
 .theme-corp .corp-testimonial { border-radius: 8px; background: #202b51; }
-.corp-scenario { display: none; }
-.corp-scenario.is-active { display: block; animation: quoteIn .32s var(--ease); }
 .corp-scenario h3 { font-size: clamp(1.3rem,3vw,2rem); line-height: 1.15; margin-bottom: 10px; }
 .corp-scenario p { color: #e0e4f0; font-size: .99rem; max-width: 56ch; }
 .theme-creative { --d-bg: #f2eee4; --d-accent: #9b331d; --d-focus: #9b331d; }

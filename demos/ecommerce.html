@@ -8,14 +8,14 @@
   <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#080808">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000000'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='24' font-weight='700' fill='%23f2d21b' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../css/demos.css?v=10">
+  <link rel="stylesheet" href="../css/demos.css?v=12">
 </head>
 
 <body class="theme-store" data-title-es="NOVA — tienda conceptual de audio | Portafolio" data-title-en="NOVA — concept audio shop | Portfolio">
   <a class="skip-link" href="#demo-main" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
 
   <header class="demo-bar">
-    <a class="demo-back" href="../index.html#proyectos">
+    <a class="demo-back" href="../index.html#nova">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
       <span data-es="Volver al portafolio" data-en="Back to portfolio">Volver al portafolio</span>
     </a>
@@ -211,7 +211,8 @@
       <p data-es="Sitio de demostración. NOVA es una marca ficticia creada para mostrar diseño y desarrollo frontend." data-en="Demo site. NOVA is a fictional brand created to showcase frontend design and development.">Sitio de demostración. NOVA es una marca ficticia creada para mostrar diseño y desarrollo frontend.</p>
       <p class="demo-footer-links">
         <span data-es="Fotografía: Unsplash" data-en="Photography: Unsplash">Fotografía: Unsplash</span>
-        <a href="../index.html#proyectos" data-es="Volver al portafolio" data-en="Back to portfolio">Volver al portafolio</a>
+        <a href="../index.html#nova" data-es="Volver al portafolio" data-en="Back to portfolio">Volver al portafolio</a>
+        <a href="landing.html" class="demo-next"><span data-es="Siguiente demo" data-en="Next demo">Siguiente demo</span> <strong>Northline</strong><span aria-hidden="true"> →</span></a>
       </p>
     </div>
   </footer>
@@ -230,6 +231,8 @@
       <span data-es="Total de prueba" data-en="Demo total">Total de prueba</span>
       <output data-cart-total aria-live="polite">$0</output>
     </footer>
+    <button class="d-btn d-btn-solid store-basket-checkout" type="button" data-cart-checkout data-es="Simular compra" data-en="Simulate purchase" disabled>Simular compra</button>
+    <p class="store-basket-result" data-cart-result role="status" tabindex="-1"></p>
   </dialog>
 
   <div class="demo-toast" id="demo-toast" role="status" aria-live="polite">
@@ -237,6 +240,6 @@
     <span id="demo-toast-text"></span>
   </div>
 
-  <script src="../js/demos.js?v=10" defer></script>
+  <script src="../js/demos.js?v=11" defer></script>
 </body>
 </html>

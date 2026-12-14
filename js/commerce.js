@@ -18,6 +18,8 @@
     const search = filters.querySelector('[data-search]');
     const category = filters.querySelector('[data-category]');
     const price = filters.querySelector('[data-price-limit]');
+    const order = filters.querySelector('[data-sort]');
+    const catalog = document.querySelector('[data-products]');
     const status = document.querySelector('[data-filter-status]');
     const empty = document.querySelector('[data-filter-empty]');
 
@@ -44,11 +46,25 @@
       empty.hidden = visible !== 0;
     };
 
+    const sort = () => {
+      const sorted = [...items];
+      if (order.value !== 'default') {
+        const direction = order.value === 'price-asc' ? 1 : -1;
+        sorted.sort((a, b) => direction * (Number(a.dataset.price) - Number(b.dataset.price)));
+      }
+      catalog.append(...sorted);
+    };
+
     filters.addEventListener('input', update);
+    order.addEventListener('change', sort);
     filters.querySelector('[data-clear-filters]').addEventListener('click', () => {
       if (search) search.value = '';
       category.value = 'all';
       if (price) price.value = 'all';
+      if (order.value !== 'default') {
+        order.value = 'default';
+        sort();
+      }
       update();
     });
     document.addEventListener('demo-language-change', update);

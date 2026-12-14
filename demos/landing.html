@@ -1,197 +1,214 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="northline-page">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Northline — sitio corporativo conceptual | Portafolio</title>
   <meta name="description" content="Sitio corporativo ficticio con servicios, proceso de trabajo y escenarios de uso interactivos." data-en-description="Fictional business website with services, a workflow and interactive use cases.">
   <meta name="robots" content="noindex, follow">
-  <meta name="theme-color" content="#f4f2ec">
+  <meta name="theme-color" content="#0b1119">
+  <meta property="og:title" content="Northline — Estudio de producto digital">
+  <meta property="og:description" content="Una demostración corporativa con una visita interactiva al estudio de Northline.">
+  <meta property="og:image" content="https://toxintxt208-cyber.github.io/assets/images/previews/northline.webp?v=11">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121309'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='24' font-weight='700' fill='%232447ff' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../css/demos.css?v=10">
+  <link rel="stylesheet" href="../css/demos.css?v=12">
+  <link rel="stylesheet" href="../css/northline.css?v=6">
+  <link rel="preload" href="../assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && new URLSearchParams(location.search).get('vista') !== 'estatica') {
+      document.documentElement.dataset.nlMode = 'loading';
+    }
+  </script>
 </head>
 
-<body class="theme-corp" data-title-es="Northline — sitio corporativo conceptual | Portafolio" data-title-en="Northline — concept business website | Portfolio">
-  <a class="skip-link" href="#demo-main" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
-
-  <header class="demo-bar">
-    <a class="demo-back" href="../index.html#proyectos">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
-      <span data-es="Volver al portafolio" data-en="Back to portfolio">Volver al portafolio</span>
-    </a>
-    <span class="demo-tag"><i aria-hidden="true"></i><span data-es="Demostración conceptual" data-en="Concept demo">Demostración conceptual</span></span>
-    <div class="demo-lang" role="group" aria-label="Seleccionar idioma" data-es-aria="Seleccionar idioma" data-en-aria="Select language">
-      <button type="button" data-demo-lang="es" aria-pressed="true">ES</button>
-      <button type="button" data-demo-lang="en" aria-pressed="false">EN</button>
-    </div>
-  </header>
+<body class="northline" data-title-es="Northline — sitio corporativo conceptual | Portafolio" data-title-en="Northline — concept business website | Portfolio">
+  <a class="skip-link" href="#recepcion" data-skip-tour data-es="Saltar el recorrido y leer" data-en="Skip the tour and read">Saltar el recorrido y leer</a>
 
   <main tabindex="-1" id="demo-main">
-    <div class="d-wrap">
-      <nav class="corp-nav" aria-label="Northline" data-es-aria="Navegación de Northline" data-en-aria="Northline navigation">
-        <a class="corp-brand" href="#demo-main"><i aria-hidden="true"></i>Northline</a>
-        <div class="corp-links">
-          <a href="#servicios" data-es="Servicios" data-en="Services">Servicios</a>
-          <a href="#proceso" data-es="Proceso" data-en="Process">Proceso</a>
-          <a href="#testimonios" data-es="Escenarios" data-en="Scenarios">Escenarios</a>
+    <div class="nl-story" data-cinema>
+      <div class="nl-viewport" tabindex="-1">
+        <div class="nl-stage" aria-hidden="true">
+          <!-- data-exterior-src apunta al archivo exterior original cuando esté disponible. -->
+          <canvas data-exterior data-exterior-src=""></canvas>
+          <canvas data-office></canvas>
         </div>
-        <a class="d-btn d-btn-solid" href="#contacto" data-es="Sobre la demo" data-en="About this demo">Sobre la demo</a>
-      </nav>
-
-      <section class="corp-hero" aria-labelledby="corp-title">
-        <div class="reveal">
-          <span class="d-kicker" data-es="Estudio de producto digital" data-en="Digital product studio">Estudio de producto digital</span>
-          <h1 id="corp-title">
-            <span data-es="Sistemas digitales que" data-en="Digital systems that">Sistemas digitales que</span>
-            <em data-es="mueven" data-en="move">mueven</em>
-            <span data-es="negocios." data-en="business.">negocios.</span>
-          </h1>
-          <p data-es="Diseñamos y construimos experiencias web claras, rápidas y medibles. Estrategia, interfaz e ingeniería trabajando como una sola pieza." data-en="We design and build clear, fast and measurable web experiences. Strategy, interface and engineering working as a single piece.">Diseñamos y construimos experiencias web claras, rápidas y medibles. Estrategia, interfaz e ingeniería trabajando como una sola pieza.</p>
-          <div class="corp-hero-actions">
-            <a class="d-btn d-btn-solid" href="#servicios">
-              <span data-es="Ver servicios" data-en="View services">Ver servicios</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-            </a>
-            <a class="d-btn d-btn-outline" href="#proceso" data-es="Cómo trabajamos" data-en="How we work">Cómo trabajamos</a>
-          </div>
+        <div class="nl-intro" aria-hidden="true" hidden>
+          <span class="nl-intro-mask"><span class="nl-intro-word"><span>North</span><span>line</span></span></span>
         </div>
+        <header class="nl-header" data-cinema-header>
+          <a class="corp-brand" href="#demo-main" data-office-link><i aria-hidden="true"></i>Northline</a>
+          <details class="nl-menu">
+            <summary data-es="Recorrido" data-en="Explore">Recorrido</summary>
+            <nav class="nl-nav" aria-label="Navegación de Northline" data-es-aria="Navegación de Northline" data-en-aria="Northline navigation">
+              <a href="#demo-main" data-office-link data-es="Inicio" data-en="Home">Inicio</a>
+              <a href="#recepcion" data-office-link data-es="Recepción" data-en="Reception">Recepción</a>
+              <a href="#proceso" data-office-link data-es="Estudio" data-en="Studio">Estudio</a>
+              <a href="#servicios" data-office-link data-es="Servicios" data-en="Services">Servicios</a>
+              <a href="#testimonios" data-office-link data-es="Escenarios" data-en="Scenarios">Escenarios</a>
+              <a href="#contacto" data-office-link data-es="La demo" data-en="The demo">La demo</a>
+            </nav>
+            <div class="nl-header-tools">
+              <a class="nl-back" href="../index.html#northline">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 17 4 7m1 9V6h10"/></svg>
+                <span data-es="Portafolio" data-en="Portfolio">Portafolio</span>
+              </a>
+              <div class="nl-lang" role="group" aria-label="Seleccionar idioma" data-es-aria="Seleccionar idioma" data-en-aria="Select language">
+                <button type="button" data-demo-lang="es" aria-pressed="true">ES</button>
+                <button type="button" data-demo-lang="en" aria-pressed="false">EN</button>
+              </div>
+            </div>
+            <button class="nl-mode" type="button" data-static-view hidden><span data-es="Leer sin animación" data-en="Read without motion">Leer sin animación</span></button>
+            <button class="nl-mode" type="button" data-resume-view hidden><span data-es="Volver al recorrido" data-en="Return to the tour">Volver al recorrido</span></button>
+          </details>
+        </header>
+        <div class="nl-content">
+          <section class="nl-chapter nl-reception" id="recepcion" tabindex="-1" aria-labelledby="corp-title" data-chapter>
+            <div class="nl-wrap nl-hero-inner">
+              <p class="nl-kicker" data-es="Estudio de producto digital" data-en="Digital product studio">Estudio de producto digital</p>
+              <h1 id="corp-title">
+                <span class="nl-mask"><span data-es="Sistemas digitales" data-en="Digital systems">Sistemas digitales</span></span>
+                <span class="nl-mask"><span data-es="que mueven negocios." data-en="that move business.">que mueven negocios.</span></span>
+              </h1>
+              <p class="nl-lead" data-es="Diseñamos y construimos experiencias web claras, rápidas y medibles. Estrategia, interfaz e ingeniería trabajando como una sola pieza." data-en="We design and build clear, fast and measurable web experiences. Strategy, interface and engineering working as a single piece.">Diseñamos y construimos experiencias web claras, rápidas y medibles. Estrategia, interfaz e ingeniería trabajando como una sola pieza.</p>
+              <div class="nl-actions">
+                <a class="nl-button nl-button-primary" href="#proceso" data-office-link>
+                  <span data-es="Entrar al estudio" data-en="Enter the studio">Entrar al estudio</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+                <a class="nl-button" href="#servicios" data-office-link data-es="Ver servicios" data-en="View services">Ver servicios</a>
+              </div>
+              <div class="nl-reception-foot">
+                <a href="#proceso" data-office-link>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 4v15m-5-5 5 5 5-5"/></svg>
+                  <span data-es="Explorar el sitio" data-en="Explore the site">Explorar el sitio</span>
+                </a>
+                <span data-es="Demostración conceptual" data-en="Concept demo">Demostración conceptual</span>
+              </div>
+            </div>
+          </section>
 
-        <div class="corp-hero-media reveal" style="--delay: 120ms">
-          <img src="../assets/images/landing/building.webp" width="900" height="600" alt="Arquitectura corporativa moderna vista desde abajo" data-es-alt="Arquitectura corporativa moderna vista desde abajo" data-en-alt="Modern corporate architecture seen from below" fetchpriority="high">
+          <section class="nl-chapter nl-studio" data-align="right" id="proceso" tabindex="-1" aria-labelledby="process-title" data-chapter>
+            <div class="nl-wrap nl-studio-grid">
+              <div class="nl-copy">
+                <p class="nl-kicker" data-es="Estudio y proceso" data-en="Studio and process">Estudio y proceso</p>
+                <div class="nl-mask"><h2 id="process-title" data-es="De la primera conversación al producto en línea." data-en="From the first conversation to the live product.">De la primera conversación al producto en línea.</h2></div>
+                <p class="nl-lead" data-es="Trabajamos en ciclos cortos con entregas visibles. Cada decisión se puede revisar, probar y ajustar antes de avanzar." data-en="We work in short cycles with visible deliverables. Every decision can be reviewed, tested and adjusted before moving forward.">Trabajamos en ciclos cortos con entregas visibles. Cada decisión se puede revisar, probar y ajustar antes de avanzar.</p>
+              </div>
+              <ol class="nl-steps">
+                <li><b aria-hidden="true">01</b><span data-es="Descubrimiento: objetivos, usuarios y alcance real." data-en="Discovery: goals, users and real scope.">Descubrimiento: objetivos, usuarios y alcance real.</span></li>
+                <li><b aria-hidden="true">02</b><span data-es="Diseño y prototipo navegable para validar la experiencia." data-en="Design and a clickable prototype to validate the experience.">Diseño y prototipo navegable para validar la experiencia.</span></li>
+                <li><b aria-hidden="true">03</b><span data-es="Construcción, pruebas y lanzamiento con métricas claras." data-en="Build, testing and launch with clear metrics.">Construcción, pruebas y lanzamiento con métricas claras.</span></li>
+              </ol>
+              <ul class="nl-capabilities" aria-label="Capacidades" data-es-aria="Capacidades" data-en-aria="Capabilities">
+                <li data-es="Estrategia" data-en="Strategy">Estrategia</li>
+                <li data-es="Diseño" data-en="Design">Diseño</li>
+                <li data-es="Ingeniería" data-en="Engineering">Ingeniería</li>
+                <li data-es="Datos" data-en="Data">Datos</li>
+                <li data-es="Contenido" data-en="Content">Contenido</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="nl-chapter nl-services" id="servicios" tabindex="-1" aria-labelledby="services-title" data-chapter>
+            <div class="nl-wrap">
+              <div class="nl-section-head">
+                <div>
+                  <p class="nl-kicker" data-es="Servicios" data-en="Services">Servicios</p>
+                  <div class="nl-mask"><h2 id="services-title" data-es="Todo lo necesario para lanzar bien." data-en="Everything you need to launch right.">Todo lo necesario para lanzar bien.</h2></div>
+                </div>
+                <p data-es="Un equipo pequeño, un proceso claro y entregables concretos. Sin capas innecesarias entre la idea y el producto." data-en="A small team, a clear process and concrete deliverables. No unnecessary layers between the idea and the product.">Un equipo pequeño, un proceso claro y entregables concretos. Sin capas innecesarias entre la idea y el producto.</p>
+              </div>
+
+              <div class="nl-service-grid">
+                <details class="nl-service">
+                  <summary><span data-es="Estrategia digital" data-en="Digital strategy">Estrategia digital</span></summary>
+                  <p data-es="Definimos el problema, el público y el camino más corto hacia un resultado medible." data-en="We define the problem, the audience and the shortest path to a measurable result.">Definimos el problema, el público y el camino más corto hacia un resultado medible.</p>
+                  <ul>
+                    <li data-es="Investigación y mapa de usuario" data-en="Research and user journey">Investigación y mapa de usuario</li>
+                    <li data-es="Arquitectura de contenido" data-en="Content architecture">Arquitectura de contenido</li>
+                    <li data-es="Métricas de éxito" data-en="Success metrics">Métricas de éxito</li>
+                  </ul>
+                </details>
+
+                <details class="nl-service">
+                  <summary><span data-es="Diseño de producto" data-en="Product design">Diseño de producto</span></summary>
+                  <p data-es="Interfaces que explican por sí solas. Sistemas visuales consistentes y accesibles desde el primer prototipo." data-en="Interfaces that explain themselves. Consistent, accessible visual systems from the first prototype.">Interfaces que explican por sí solas. Sistemas visuales consistentes y accesibles desde el primer prototipo.</p>
+                  <ul>
+                    <li data-es="Prototipos interactivos" data-en="Interactive prototypes">Prototipos interactivos</li>
+                    <li data-es="Sistema de diseño" data-en="Design system">Sistema de diseño</li>
+                    <li data-es="Accesibilidad AA" data-en="AA accessibility">Accesibilidad AA</li>
+                  </ul>
+                </details>
+
+                <details class="nl-service">
+                  <summary><span data-es="Ingeniería web" data-en="Web engineering">Ingeniería web</span></summary>
+                  <p data-es="Código mantenible, carga rápida y una base sólida para crecer sin reescribir todo el proyecto." data-en="Maintainable code, fast loading and a solid foundation to grow without rewriting the whole project.">Código mantenible, carga rápida y una base sólida para crecer sin reescribir todo el proyecto.</p>
+                  <ul>
+                    <li data-es="Frontend a medida" data-en="Custom frontend">Frontend a medida</li>
+                    <li data-es="Rendimiento y SEO" data-en="Performance and SEO">Rendimiento y SEO</li>
+                    <li data-es="Integraciones y APIs" data-en="Integrations and APIs">Integraciones y APIs</li>
+                  </ul>
+                </details>
+              </div>
+            </div>
+          </section>
+
+          <section class="nl-chapter nl-scenarios" data-align="right" id="testimonios" tabindex="-1" aria-labelledby="testimonials-title" data-chapter>
+            <div class="nl-wrap nl-scenarios-grid">
+              <div class="nl-copy">
+                <p class="nl-kicker" data-es="Escenarios" data-en="Scenarios">Escenarios</p>
+                <div class="nl-mask"><h2 id="testimonials-title" data-es="Tres formas de usar el proceso." data-en="Three ways to use the process.">Tres formas de usar el proceso.</h2></div>
+                <p class="nl-lead" data-es="Escenarios ficticios para explorar el proceso de trabajo." data-en="Fictional scenarios for exploring the workflow.">Escenarios ficticios para explorar el proceso de trabajo.</p>
+              </div>
+
+              <div class="nl-scenario-picker">
+                <div class="corp-scenario-choices" role="group" aria-label="Elegir escenario" data-es-aria="Elegir escenario" data-en-aria="Choose a scenario" hidden>
+                  <button type="button" aria-controls="scenario-services" aria-pressed="true" data-es="Servicios" data-en="Services">Servicios</button>
+                  <button type="button" aria-controls="scenario-catalog" aria-pressed="false" data-es="Catálogo" data-en="Catalog">Catálogo</button>
+                  <button type="button" aria-controls="scenario-refresh" aria-pressed="false" data-es="Rediseño" data-en="Redesign">Rediseño</button>
+                </div>
+                <div class="nl-scenario-results" aria-live="polite" aria-atomic="true">
+                  <article class="nl-scenario" id="scenario-services">
+                    <h3 data-es="Ordenar una oferta de servicios" data-en="Organize a service offering">Ordenar una oferta de servicios</h3>
+                    <p data-es="Reunir necesidades, agrupar servicios y probar una navegación corta antes de diseñar las páginas." data-en="Gather requirements, group services and test a short navigation before designing pages.">Reunir necesidades, agrupar servicios y probar una navegación corta antes de diseñar las páginas.</p>
+                  </article>
+                  <article class="nl-scenario" id="scenario-catalog">
+                    <h3 data-es="Lanzar un catálogo" data-en="Launch a catalog">Lanzar un catálogo</h3>
+                    <p data-es="Definir categorías, preparar fichas de producto y comprobar que la búsqueda funciona en pantallas pequeñas." data-en="Define categories, prepare product pages and test search on small screens.">Definir categorías, preparar fichas de producto y comprobar que la búsqueda funciona en pantallas pequeñas.</p>
+                  </article>
+                  <article class="nl-scenario" id="scenario-refresh">
+                    <h3 data-es="Renovar una página informativa" data-en="Update an information page">Renovar una página informativa</h3>
+                    <p data-es="Revisar el contenido, priorizar las acciones principales y entregar una interfaz lista para mantener." data-en="Review content, prioritize key actions and deliver an interface that is easy to maintain.">Revisar el contenido, priorizar las acciones principales y entregar una interfaz lista para mantener.</p>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="nl-chapter nl-close" id="contacto" tabindex="-1" aria-labelledby="cta-title" data-chapter>
+            <div class="nl-wrap nl-copy">
+              <p class="nl-kicker" data-es="Sobre la demo" data-en="About the demo">Sobre la demo</p>
+              <div class="nl-mask"><h2 id="cta-title" data-es="Northline es una marca ficticia" data-en="Northline is a fictional brand">Northline es una marca ficticia</h2></div>
+              <p class="nl-lead" data-es="Esta demostración forma parte de un portafolio de diseño y desarrollo web." data-en="This demo is part of a web design and development portfolio.">Esta demostración forma parte de un portafolio de diseño y desarrollo web.</p>
+              <a class="nl-button nl-button-primary" href="../index.html#northline">
+                <span data-es="Volver a proyectos" data-en="Back to projects">Volver a proyectos</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </a>
+              <div class="nl-subnav">
+                <a href="../index.html#northline" data-es="Volver al portafolio" data-en="Back to portfolio">Volver al portafolio</a>
+                <a href="creative.html"><span data-es="Siguiente demo" data-en="Next demo">Siguiente demo</span> <strong>FORMA</strong><span aria-hidden="true"> ↗</span></a>
+              </div>
+            </div>
+          </section>
         </div>
-      </section>
-
-      <div class="corp-logos" role="group" aria-label="Capacidades" data-es-aria="Capacidades" data-en-aria="Capabilities">
-        <span><b data-es="Estrategia" data-en="Strategy">Estrategia</b></span>
-        <span><b data-es="Diseño" data-en="Design">Diseño</b></span>
-        <span><b data-es="Ingeniería" data-en="Engineering">Ingeniería</b></span>
-        <span><b data-es="Datos" data-en="Data">Datos</b></span>
-        <span><b data-es="Contenido" data-en="Content">Contenido</b></span>
+        <span class="nl-scroll-cue" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M12 4v14m-5-5 5 5 5-5"/></svg>
+        </span>
       </div>
-
-      <section class="corp-section" id="servicios" aria-labelledby="services-title">
-        <div class="corp-section-head">
-          <div>
-            <span class="d-kicker" data-es="Servicios" data-en="Services">Servicios</span>
-            <h2 id="services-title" data-es="Todo lo necesario para lanzar bien." data-en="Everything you need to launch right.">Todo lo necesario para lanzar bien.</h2>
-          </div>
-          <p data-es="Un equipo pequeño, un proceso claro y entregables concretos. Sin capas innecesarias entre la idea y el producto." data-en="A small team, a clear process and concrete deliverables. No unnecessary layers between the idea and the product.">Un equipo pequeño, un proceso claro y entregables concretos. Sin capas innecesarias entre la idea y el producto.</p>
-        </div>
-
-        <div class="corp-services">
-          <article class="corp-service reveal">
-            <div class="corp-service-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M3 12h18"/><path d="M12 3c2.6 2.4 4 5.5 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.5-4-9s1.4-6.6 4-9Z"/></svg>
-            </div>
-            <h3 data-es="Estrategia digital" data-en="Digital strategy">Estrategia digital</h3>
-            <p data-es="Definimos el problema, el público y el camino más corto hacia un resultado medible." data-en="We define the problem, the audience and the shortest path to a measurable result.">Definimos el problema, el público y el camino más corto hacia un resultado medible.</p>
-            <ul>
-              <li data-es="Investigación y mapa de usuario" data-en="Research and user journey">Investigación y mapa de usuario</li>
-              <li data-es="Arquitectura de contenido" data-en="Content architecture">Arquitectura de contenido</li>
-              <li data-es="Métricas de éxito" data-en="Success metrics">Métricas de éxito</li>
-            </ul>
-          </article>
-
-          <article class="corp-service reveal" style="--delay: 90ms">
-            <div class="corp-service-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M8 21h8"/><path d="M12 18v3"/><path d="m7 11 2.5 2.5L14 9"/></svg>
-            </div>
-            <h3 data-es="Diseño de producto" data-en="Product design">Diseño de producto</h3>
-            <p data-es="Interfaces que explican por sí solas. Sistemas visuales consistentes y accesibles desde el primer prototipo." data-en="Interfaces that explain themselves. Consistent, accessible visual systems from the first prototype.">Interfaces que explican por sí solas. Sistemas visuales consistentes y accesibles desde el primer prototipo.</p>
-            <ul>
-              <li data-es="Prototipos interactivos" data-en="Interactive prototypes">Prototipos interactivos</li>
-              <li data-es="Sistema de diseño" data-en="Design system">Sistema de diseño</li>
-              <li data-es="Accesibilidad AA" data-en="AA accessibility">Accesibilidad AA</li>
-            </ul>
-          </article>
-
-          <article class="corp-service reveal" style="--delay: 180ms">
-            <div class="corp-service-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 4-3 16"/></svg>
-            </div>
-            <h3 data-es="Ingeniería web" data-en="Web engineering">Ingeniería web</h3>
-            <p data-es="Código mantenible, carga rápida y una base sólida para crecer sin reescribir todo el proyecto." data-en="Maintainable code, fast loading and a solid foundation to grow without rewriting the whole project.">Código mantenible, carga rápida y una base sólida para crecer sin reescribir todo el proyecto.</p>
-            <ul>
-              <li data-es="Frontend a medida" data-en="Custom frontend">Frontend a medida</li>
-              <li data-es="Rendimiento y SEO" data-en="Performance and SEO">Rendimiento y SEO</li>
-              <li data-es="Integraciones y APIs" data-en="Integrations and APIs">Integraciones y APIs</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <section class="corp-section" id="proceso" aria-labelledby="process-title">
-        <div class="corp-process">
-          <img src="../assets/images/landing/meeting.webp" width="900" height="600" loading="lazy" alt="Equipo trabajando alrededor de una mesa" data-es-alt="Equipo trabajando alrededor de una mesa" data-en-alt="Team working around a table">
-          <div>
-            <span class="d-kicker" data-es="Proceso" data-en="Process">Proceso</span>
-            <h2 id="process-title" data-es="De la primera conversación al producto en línea." data-en="From the first conversation to the live product.">De la primera conversación al producto en línea.</h2>
-            <p data-es="Trabajamos en ciclos cortos con entregas visibles. Cada decisión se puede revisar, probar y ajustar antes de avanzar." data-en="We work in short cycles with visible deliverables. Every decision can be reviewed, tested and adjusted before moving forward.">Trabajamos en ciclos cortos con entregas visibles. Cada decisión se puede revisar, probar y ajustar antes de avanzar.</p>
-            <div class="corp-steps">
-              <div class="corp-step"><b>01</b><span data-es="Descubrimiento: objetivos, usuarios y alcance real." data-en="Discovery: goals, users and real scope.">Descubrimiento: objetivos, usuarios y alcance real.</span></div>
-              <div class="corp-step"><b>02</b><span data-es="Diseño y prototipo navegable para validar la experiencia." data-en="Design and a clickable prototype to validate the experience.">Diseño y prototipo navegable para validar la experiencia.</span></div>
-              <div class="corp-step"><b>03</b><span data-es="Construcción, pruebas y lanzamiento con métricas claras." data-en="Build, testing and launch with clear metrics.">Construcción, pruebas y lanzamiento con métricas claras.</span></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="corp-section" id="testimonios" aria-labelledby="testimonials-title">
-        <div class="corp-section-head">
-          <div>
-            <span class="d-kicker" data-es="Escenarios" data-en="Scenarios">Escenarios</span>
-            <h2 id="testimonials-title" data-es="Tres formas de usar el proceso." data-en="Three ways to use the process.">Tres formas de usar el proceso.</h2>
-          </div>
-          <p data-es="Escenarios ficticios para explorar el proceso de trabajo." data-en="Fictional scenarios for exploring the workflow.">Escenarios ficticios para explorar el proceso de trabajo.</p>
-        </div>
-
-        <div class="corp-testimonial">
-          <div aria-live="polite" aria-atomic="true">
-            <article class="corp-scenario is-active">
-              <h3 data-es="Ordenar una oferta de servicios" data-en="Organize a service offering">Ordenar una oferta de servicios</h3>
-              <p data-es="Reunir necesidades, agrupar servicios y probar una navegación corta antes de diseñar las páginas." data-en="Gather requirements, group services and test a short navigation before designing pages.">Reunir necesidades, agrupar servicios y probar una navegación corta antes de diseñar las páginas.</p>
-            </article>
-            <article class="corp-scenario">
-              <h3 data-es="Lanzar un catálogo" data-en="Launch a catalog">Lanzar un catálogo</h3>
-              <p data-es="Definir categorías, preparar fichas de producto y comprobar que la búsqueda funciona en pantallas pequeñas." data-en="Define categories, prepare product pages and test search on small screens.">Definir categorías, preparar fichas de producto y comprobar que la búsqueda funciona en pantallas pequeñas.</p>
-            </article>
-            <article class="corp-scenario">
-              <h3 data-es="Renovar una página informativa" data-en="Update an information page">Renovar una página informativa</h3>
-              <p data-es="Revisar el contenido, priorizar las acciones principales y entregar una interfaz lista para mantener." data-en="Review content, prioritize key actions and deliver an interface that is easy to maintain.">Revisar el contenido, priorizar las acciones principales y entregar una interfaz lista para mantener.</p>
-            </article>
-          </div>
-          <div class="corp-testimonial-nav">
-            <button type="button" data-quote-prev aria-label="Escenario anterior" data-es-aria="Escenario anterior" data-en-aria="Previous scenario">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
-            </button>
-            <span class="quote-position" data-quote-position>1 / 3</span>
-            <button type="button" data-quote-next aria-label="Escenario siguiente" data-es-aria="Escenario siguiente" data-en-aria="Next scenario">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section class="corp-cta" id="contacto" aria-labelledby="cta-title">
-        <div>
-          <h2 id="cta-title" data-es="Northline es una marca ficticia" data-en="Northline is a fictional brand">Northline es una marca ficticia</h2>
-          <p data-es="Explora el resto de los proyectos del portafolio." data-en="Explore the other projects in the portfolio.">Explora el resto de los proyectos del portafolio.</p>
-        </div>
-        <a class="d-btn" href="../index.html#proyectos" data-es="Volver a proyectos" data-en="Back to projects">Volver a proyectos</a>
-      </section>
     </div>
   </main>
 
-  <footer class="demo-footer">
-    <div class="d-wrap demo-footer-in">
-      <p data-es="Northline es una empresa ficticia creada como demostración de diseño y desarrollo web." data-en="Northline is a fictional company created as a web design and development demo.">Northline es una empresa ficticia creada como demostración de diseño y desarrollo web.</p>
-      <p class="demo-footer-links">
-        <span data-es="Fotografía: Unsplash" data-en="Photography: Unsplash">Fotografía: Unsplash</span>
-        <a href="../index.html#proyectos" data-es="Volver al portafolio" data-en="Back to portfolio">Volver al portafolio</a>
-      </p>
-    </div>
-  </footer>
-
-  <script src="../js/demos.js?v=10" defer></script>
+  <script src="../js/demos.js?v=11" defer></script>
+  <script type="module" src="../js/northline.js?v=5" onerror="delete document.documentElement.dataset.nlMode"></script>
 </body>
 </html>

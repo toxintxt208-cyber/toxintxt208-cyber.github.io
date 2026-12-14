@@ -8,14 +8,14 @@
   <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#25262c">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232646b8'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='32' font-weight='700' fill='%23fcfaf5' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../css/demos.css?v=10">
+  <link rel="stylesheet" href="../css/demos.css?v=12">
 </head>
 
 <body class="theme-dash" data-title-es="Pulse — panel de datos de ejemplo | Portafolio" data-title-en="Pulse — sample data dashboard | Portfolio">
   <a class="skip-link" href="#demo-main" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
 
   <header class="demo-bar">
-    <a class="demo-back" href="../index.html#proyectos">
+    <a class="demo-back" href="../index.html#pulse">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
       <span data-es="Volver al portafolio" data-en="Back to portfolio">Volver al portafolio</span>
     </a>
@@ -111,7 +111,7 @@
               <h2 id="revenue-title" data-es="Ingresos por intervalo" data-en="Revenue per interval">Ingresos por intervalo</h2>
               <p data-period role="status">Últimos 30 días</p>
             </div>
-            <span class="panel-tag">USD</span>
+            <button class="dash-export" type="button" data-export-revenue data-es="Descargar CSV" data-en="Download CSV" hidden>Descargar CSV</button>
           </div>
           <div class="chart-line">
             <div class="revenue-plot">
@@ -292,11 +292,12 @@
     <div class="d-wrap demo-footer-in">
       <p data-es="Pulse es una interfaz de ejemplo creada para mostrar diseño de producto y visualización de datos." data-en="Pulse is a sample interface created to showcase product design and data visualization.">Pulse es una interfaz de ejemplo creada para mostrar diseño de producto y visualización de datos.</p>
       <p class="demo-footer-links">
-        <a href="../index.html#proyectos" data-es="Volver al portafolio" data-en="Back to portfolio">Volver al portafolio</a>
+        <a href="../index.html#pulse" data-es="Volver al portafolio" data-en="Back to portfolio">Volver al portafolio</a>
+        <a href="ecommerce.html" class="demo-next"><span data-es="Siguiente demo" data-en="Next demo">Siguiente demo</span> <strong>NOVA</strong><span aria-hidden="true"> →</span></a>
       </p>
     </div>
   </footer>
 
-  <script src="../js/demos.js?v=10" defer></script>
+  <script src="../js/demos.js?v=11" defer></script>
 </body>
 </html>
